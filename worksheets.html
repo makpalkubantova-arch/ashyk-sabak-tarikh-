@@ -62,6 +62,57 @@ td.blank{height:44px}
 .cover h1{font:700 40px/1.1 "PT Serif",serif;color:#f2c14e;margin:10px 0}.cover p{font:600 15px Inter;margin:4px 0}
 .cover .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.cover .chips span{border:1px solid #f2c14e;border-radius:99px;padding:6px 14px;font:700 12.5px Montserrat;background:rgba(0,0,0,.35)}
 .cover table{width:86%;margin:16px auto 0;color:#fff8e6}.cover th{background:rgba(242,193,78,.9);color:#2a1a04}.cover td{border-color:rgba(242,193,78,.5);background:rgba(0,0,0,.4)}
+
+/* ===== сайттың дизайнына сай: қою бордо + алтын ===== */
+:root{--pale:#f7f3ea;--paper:#ffffff;--line:#d4b878}
+.page{background:#fff;border:0;box-shadow:0 0 0 2px #d4a73a,0 0 0 7px #3a0f08,0 0 0 8px #d4a73a,0 18px 50px rgba(0,0,0,.7)}
+.page::before{background-color:#3a0f08;filter:none}
+.page::after{background:linear-gradient(90deg,#3a0f08,#d4a73a 30%,#fff1b8 50%,#d4a73a 70%,#3a0f08)}
+.hd{background:linear-gradient(180deg,#7a2414 0%,#5a170c 45%,#3a0f08 100%);border:0;border-radius:16px;padding:10px 14px;box-shadow:inset 0 0 0 1px rgba(255,236,170,.6),inset 0 0 0 4px #3a0f08,inset 0 0 0 5px rgba(232,193,100,.55)}
+.hd h1{color:transparent;background:linear-gradient(180deg,#fff3c4,#f6d36b 40%,#d4a73a 70%,#a8781f);-webkit-background-clip:text;background-clip:text}
+.hd small{color:#e0bf9c}
+.hd .ico{background:radial-gradient(circle at 50% 35%,#9a3a1e,#3a0f08);box-shadow:0 0 0 2px #f2c14e,0 0 14px rgba(242,193,78,.5)}
+.hd .no{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;box-shadow:0 3px 0 #7a5212}.hd .no b{color:#3a0f08}
+.who{color:#5a3a1a}.who span{border-bottom-color:#d4a73a}
+h2{color:#5a170c}h2 .n{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#3a0f08;box-shadow:0 0 0 2px #3a0f08}
+h2 .p{background:#3a0f08;color:#f2c14e;border-color:#d4a73a}
+.task{background:#faf6ee;border-left:5px solid #d4a73a}
+th{background:linear-gradient(180deg,#6e1f12,#3a0f08);color:#f6d36b;border-color:#5a170c}
+.desc{background:#fff;border:1.6px solid #d4a73a;box-shadow:inset 0 0 0 3px #faf6ee}.desc>b{color:#5a170c}
+.score{background:linear-gradient(180deg,#7a2414,#3a0f08);box-shadow:inset 0 0 0 1px rgba(255,236,170,.6);color:#f6d36b}
+.score i{box-shadow:0 0 0 2px #d4a73a}
+.root{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#3a0f08}
+.poster .t{background:linear-gradient(180deg,#7a2414,#3a0f08)}.poster .t small{color:#e0bf9c}.poster .t b{color:#f6d36b}
+.roles span{background:#faf6ee;border-color:#d4a73a}
+.corner{color:#a8781f}
+.scale div{box-shadow:inset 0 0 0 1px rgba(255,236,170,.5)}
+
+/* ===== инфографика ===== */
+.ig-hero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:10px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,#3a0f08,#7a2414 60%,#3a0f08);color:#fff8e6;box-shadow:inset 0 0 0 2px #d4a73a}
+.ig-hero img{width:64px;height:64px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.ig-hero b{display:block;font:700 23px "PT Serif",serif;color:#f6d36b}.ig-hero span{font:600 13px Inter;color:#ead9ad}
+.ig-cards{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:9px;margin-top:10px}
+.ig-c{border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #d4a73a;overflow:hidden;display:flex;flex-direction:column}
+.ig-c .top{position:relative;height:40mm;background:#3a0f08 center 18%/cover}
+.ig-c .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(42,10,5,.9))}
+.ig-c .top b{position:absolute;left:10px;bottom:6px;z-index:1;font:700 17px "PT Serif",serif;color:#f6d36b}
+.ig-c ul{list-style:none;margin:0;padding:7px 9px 4px;display:grid;gap:5px}
+.ig-c li{display:grid;grid-template-columns:18px 1fr;gap:5px;font-size:11.3px;line-height:1.3}
+.ig-c li i{font-style:normal}
+.ig-c .meter{margin:auto 9px 9px;font:800 9.5px Montserrat;color:#5a3a1a;text-transform:uppercase;letter-spacing:.04em}
+.ig-c .meter s{display:block;height:7px;border-radius:9px;background:#eadfc8;margin-top:3px;text-decoration:none;overflow:hidden}
+.ig-c .meter s em{display:block;height:100%;background:linear-gradient(90deg,#c9952e,#f2c14e)}
+.ig-row{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:10px}
+.ig-box{border-radius:14px;padding:9px 12px;background:#faf6ee;box-shadow:inset 0 0 0 1.5px #d4a73a}
+.ig-box h4{margin:0 0 4px;font:800 12px Montserrat;color:#5a170c}
+.ig-box p{margin:2px 0;font-size:11.5px}
+.ig-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center;font-size:11.5px}.ig-vs b{display:block;font:800 11px Montserrat;color:#5a170c}.ig-vs .x{font:900 16px Montserrat;color:#c9952e}
+.ig-key{margin-top:10px;padding:9px 14px;border-radius:14px;background:linear-gradient(180deg,#fff3c4,#f2c14e 60%,#c9952e);color:#2a1a04;font:700 14px "PT Serif",serif;text-align:center;box-shadow:0 3px 0 #7a5212}
+.pyr2{margin-top:12px;padding:12px 14px 14px;border-radius:18px;background:linear-gradient(180deg,#3a0f08,#5a170c);box-shadow:inset 0 0 0 2px #d4a73a}
+.pyr2 h4{margin:0 0 8px;font:700 16px "PT Serif",serif;color:#f6d36b;text-align:center}
+.pyr2 .lv{margin:0 auto 4px;padding:4px 10px;border-radius:10px;text-align:center;font:800 12px Montserrat;color:#ead9ad;background:rgba(255,255,255,.08);border:1px solid rgba(232,193,100,.35)}
+.pyr2 .lv small{display:block;font:600 10px Inter;color:#c9a97a}
+.pyr2 .lv.on{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;border-color:#fff1b8;box-shadow:0 0 16px rgba(242,193,78,.6)}.pyr2 .lv.on small{color:#5a3a12}
 @media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;page-break-after:always}@page{size:A4;margin:0}}
 </style>
 </head>
@@ -95,6 +146,8 @@ td.blank{height:44px}
 </section>
 
 <div id="wsView"></div>
+
+<div id="wsInfo"></div>
 
 <div id="wsPoster"></div>
 
@@ -200,6 +253,38 @@ $("#wsView").innerHTML = DATA.viewTasks.map(([g, h, qs]) => `<section class="pag
     <tr><td>Тобына берілген 3 сұраққа дұрыс жауап жазады</td><td>1</td><td><span class="chk"></span></td></tr>
     <tr><td>Бейнеден кемінде 2 дерек келтіреді</td><td>1</td><td><span class="chk"></span></td></tr></table></div>
   <div class="score">⭐ Менің балым (0–2): <i></i></div>${corner}</section>`).join("");
+
+/* инфографика: әр топқа постерге арналған дереккөз */
+const LV = [["Хан", "иерархияның шыңы", ["uly"]], ["Сұлтандар · Қожалар", "ақсүйектер — тегі бойынша", ["uly"]], ["Билер · Батырлар · Ақсақалдар · Байлар", "халық: рулық шонжарлар — беделі бойынша", ["orta", "kishi"]], ["Қара халық", "еркін көшпелілер, ру қорғайды", ["kishi"]], ["Төлеңгіттер · Құлдар мен күңдер", "ру қорғауынан тыс: тәуелді және еріксіз", ["kishi"]]];
+const IG = {
+ uly: { ico: "1f451", t: "Ақсүйектер", s: "Орны тегімен анықталды: «ақ сүйек» — туғаннан", key: "Ақсүйектің мәртебесі туғаннан берілді — оны байлықпен де, ерлікпен де алу мүмкін емес еді.", cards: [
+  ["Хан", "p-han", [["👑", "Иерархияның шыңы"], ["🗳", "Тек сұлтандар арасынан сайланды"], ["⚔️", "Соғыста жүздердің ортақ әскерін басқарды"]], 100],
+  ["Сұлтандар (төрелер)", "p-tore", [["🧬", "Шыңғыс хан ұрпақтары, жүзге кірмеді"], ["🛡", "Тән жазасынан босатылды; тек хан не ағасұлтан соттай алды"], ["⬜", "Құрылтайда ақ киізге отырды; ұраны — арқар"]], 90],
+  ["Қожалар", "p-qozha", [["🕌", "Пайғамбар, халифтер, ислам таратушылар ұрпағы"], ["🤲", "«Мұсылман ақсүйектері»"], ["✋", "Оларға қарсы күш қолдануға болмайтын еді"]], 75]],
+  box: ["Сұлтан мен қожа: айырмашылығы", "Сұлтан — Шыңғыс ұрпағы", "Қожа — пайғамбар мен халифтер ұрпағы, бірыңғай шежіресі болмады"],
+  q: ["Неге ақ киіз белгі болды?", "Ақ киізге көтеру — ханды сайлау рәсімі, ақ түс — ақсүйектің, тазалық пен биліктің белгісі."] },
+ orta: { ico: "2696-fe0f", t: "Билер, батырлар, ақсақалдар", s: "Беделі тегіне емес — ақылы, ерлігі мен жасына байланысты", key: "Халық ішінен шыққан адам шешендігімен би, ерлігімен батыр болып, хан кеңесіне дейін көтеріле алды.", cards: [
+  ["Билер", "p-bi", [["⚖️", "Әдеттік құқықпен сот жүргізді — «билер соты»"], ["🏛", "Құрылтайға қатысты, ықпалдылары — хан кеңесінде"], ["📜", "Төле би, Қазыбек би, Әйтеке би"]], 80],
+  ["Батырлар", "p-batyr", [["🗡", "Кәсіпқой әскери адамдар, жасақ басқарды"], ["💪", "Беделі — шайқастағы ерлігі, күші, ептілігі"], ["🎶", "Даңқын ақындар жырлады; Райымбек батыр"]], 70],
+  ["Ақсақалдар", "p-aqsaqal", [["🕊", "Жауласқан ру арасында бітімгер, елші"], ["🧓", "Құрмет — жасы мен сіңірген еңбегі үшін"], ["🪑", "Жиында ханның сол жағында отырды"]], 65]],
+  box: ["Беделдің үш жолы", "Би — ақыл мен шешендік", "Батыр — ерлік · Ақсақал — жас пен тәжірибе"],
+  q: ["Неге хан билердің пікірімен санасты?", "Билер рулардың басшысы әрі әдеттік құқықтың білгірі болды: олардың шешімін халық мойындады."] },
+ kishi: { ico: "1f40e", t: "Байлар, қара халық, тәуелді адамдар", s: "Еркін көшпелілер, байлар және ру қорғауынан тыс топтар", key: "Қатардағы көшпелінің бостандығын ру қорғады: руынан қол үзген адам қорғансыз қалды.", cards: [
+  ["Байлар", "p-bai", [["🐑", "Ондаған үй, жүздеген түйе, мыңдаған қой"], ["💰", "Ерекше тап емес, бірақ байлық беделді анықтады"]], 60],
+  ["Қара халық", "p-sharua", [["🏕", "Еркін көшпелілер: мұра, куәгер, жиынға қатысу"], ["🤝", "Ру қорғады: кек алу, барымта құқығы"]], 45],
+  ["Құлдар мен күңдер", "p-qul", [["⛓️", "Толық құқықсыз, куәгер бола алмады"], ["💸", "Шығынын қожайыны төледі"]], 5],
+  ["Төлеңгіттер", "p-tolengit", [["🛡", "Құл емес: хан мен сұлтанның жасақшысы, күзетшісі"], ["🚫", "Ешбір руға, жүзге кірмеді; иесіне тәуелді"]], 25]],
+  box: ["Құл мен төлеңгіт: бірдей ме?", "Құл — құқықсыз, мүлік сияқты", "Төлеңгіт — ханға жеке қызмет еткен, құл емес"],
+  q: ["Байлық неге ақсүйек ете алмады?", "Ақсүйек мәртебесі тек туғаннан берілді; бай қанша бай болса да, халық тобында қалды."] } };
+$("#wsInfo").innerHTML = Object.entries(IG).map(([g, d]) => `<section class="page">
+  <div class="hd"><span class="ico"><img src="icons/${d.ico}.webp" alt="" style="width:30px;height:30px"></span><div><small>Инфографика · постерге дереккөз</small><h1>«${GN[g]}» тобы: ${esc(d.t)}</h1></div><span class="no">ЖП<b>№3</b></span></div>
+  <div class="ig-hero"><img src="icons/${d.ico}.webp" alt=""><div><b>${esc(d.t)}</b><span>${esc(d.s)}</span></div></div>
+  <div class="ig-cards" style="--n:${d.cards.length}">${d.cards.map(([n, img, f, lv]) => `<div class="ig-c"><div class="top" style="background-image:url(media/${img}.jpg)"><b>${esc(n)}</b></div><ul>${f.map(([i, t]) => `<li><i>${i}</i><span>${esc(t)}</span></li>`).join("")}</ul><div class="meter">Құқық пен ықпал<s><em style="width:${lv}%"></em></s></div></div>`).join("")}</div>
+  <div class="ig-row"><div class="ig-box"><h4>⚖️ ${esc(d.box[0])}</h4><div class="ig-vs"><div><b>${esc(d.box[1].split(" — ")[0])}</b>${esc(d.box[1].split(" — ")[1] || "")}</div><span class="x">VS</span><div>${esc(d.box[2])}</div></div></div>
+    <div class="ig-box"><h4>🤔 ${esc(d.q[0])}</h4><p>${esc(d.q[1])}</p></div></div>
+  <div class="ig-key">💡 ${esc(d.key)}</div>
+  <div class="pyr2"><h4>Сенің тобың әлеуметтік сатының қай жерінде?</h4>${LV.map(([n, sm, gs], i) => `<div class="lv ${gs.includes(g) ? "on" : ""}" style="width:${34 + i * 13}%">${n}<small>${sm}</small></div>`).join("")}</div>
+  <div class="task" style="margin-top:10px"><b>Постерге қалай пайдаланамыз?</b> Әр карточкадан 1–2 негізгі дерек алып, шаблондағы тиісті ұяшыққа өз сөзіңмен жаз. Шкала — топтардың құқығын салыстыруға көмектеседі.</div>${corner}</section>`).join("");
 const PT = { uly: ["Хан", "Сұлтандар (төрелер)", "Қожалар"], orta: ["Билер", "Батырлар", "Ақсақалдар"], kishi: ["Байлар", "Қара халық", "Құлдар мен төлеңгіттер"] };
 $("#wsPoster").innerHTML = DATA.viewTasks.map(([g, h]) => `<section class="page">
   <div class="hd"><span class="ico">🖼</span><div><small>Жұмыс парағы №3 · Постер шаблоны (A3-ке үлкейтуге болады)</small><h1>Шағын постер: ${esc(h.split("·")[1].trim())}</h1></div><span class="no">Балл<b>2</b></span></div>
