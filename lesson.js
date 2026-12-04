@@ -302,7 +302,7 @@ $("#zAll").onclick = showAll;
 $("#zClear").onclick = () => { tour && tour.clear(); treeZ(null); $("#tCap").classList.remove("on"); $("#tPlay2").textContent = "✈️ Саяхатты бастау"; setView("tree"); $$("#zMap .zh,#zMap .zl").forEach(p => p.classList.remove("on", "sel")); $("#zInfo").classList.remove("sel"); $("#zInfo").innerHTML = zInfo0; $$(".zb").forEach(b => b.classList.remove("on")); };
 
 /* 4. Жаңа сабақ */
-const PHOTO = { "Хан": "han", "Ақсақалдар": "aqsaqal", "Қара халық": "sharua", "Шаруалар": "sharua", "Қожалар": "qozha", "Байлар": "bai", "Билер": "bi", "Төрелер": "tore", "Сұлтандар": "tore", "Сұлтан": "tore", "Батырлар": "batyr", "Төлеңгіттер": "tolengit", "Құлдар мен күңдер": "qul" };
+const PHOTO = { "Хан": "han", "Ақсақалдар": "aqsaqal", "Қара халық": "sharua", "Шаруалар": "sharua", "Қожалар": "qozha", "Байлар": "bai", "Билер": "bi", "Төрелер": "tore", "Сұлтандар": "tore", "Сұлтан": "tore", "Қожа": "qozha", "Би": "bi", "Батыр": "batyr", "Бай": "bai", "Ақсақал": "aqsaqal", "Құл": "qul", "Төлеңгіт": "tolengit", "Батырлар": "batyr", "Төлеңгіттер": "tolengit", "Құлдар мен күңдер": "qul" };
 const face = (n, u) => PHOTO[n] ? `<span class="ph-arch"><img src="media/p-${PHOTO[n]}.jpg" alt="${n}"></span>` : portrait(n, u);
 $("#tiers").innerHTML = DATA.tiers.map((t, a) => `<div class="tier ${t.c}"><div class="th"><span>${icon(t.ico, "ico3d tier")}</span><div><b>${t.h}</b><small>${t.s}</small></div></div><div class="ppl">${t.p.map((p, b) => `<button data-a="${a}" data-b="${b}" class="pp">${face(p[0], "s")}<span>${p[0]}</span></button>`).join("")}</div></div>`).join("");
 const pc0 = `<b>👆 Тұлғаны таңдаңыз</b><p>Әр топтың құқығы, міндеті мен қоғамдағы рөлі осында шығады. Есте сақта: ақсүйектің орнын <b>шыққан тегі</b> анықтады, ал халық ішінен шыққан адам <b>ақылы мен ерлігі</b> арқылы би не батыр болып көтеріле алды.</p>`;
@@ -332,6 +332,39 @@ $("#feat").innerHTML = `<h3 class="sub">Жіктелудің басты ерек
     <div><h4>🎤 Қорғау кезегі</h4><div id="pstOrder" class="pst-order"><em>Кезекті шаңырақ анықтайды</em></div><button class="btn gold" id="pstGo">🎲 Кезекті анықтау</button>
       <div class="pst-pts">${G.map(g => `<div><span style="color:${GC[g.id]}">${g.name}</span>${[1, 2, 3, 4, 5].map(n => `<button class="btn addg" style="background:${g.color}" data-add="${g.id}" data-n="1" title="+1">★</button>`).join("")}</div>`).join("")}</div></div></div>`;
   $("#pstGo").onclick = () => { const o = shuffle(G); $("#pstOrder").innerHTML = o.map((g, i) => `<span style="background:${g.color};animation-delay:${i * 200}ms">${i + 1}. ${g.name}</span>`).join(""); confetti(40); };
+})();
+
+/* 4б. Сайыс: «Сатыға шық!» — топтар кезекпен, әр топтан оқушы бір реттен; дұрыс жауап — бір саты жоғары */
+(() => { const R = DATA.relay, box = $("#relayBox"); let st = null, tmr = null, left = 0;
+  const fresh = () => ({ i: 0, turn: 0, pos: { uly: 0, orta: 0, kishi: 0 }, order: shuffle(R.facts.map((_, k) => k)), played: [], ans: null, opts: null, who: null, over: false, paid: false });
+  const gid = () => G[st.turn % 3].id, fact = () => R.facts[st.order[st.i % st.order.length]];
+  function pickPlayer(g) { const L = GRP ? GRP[g] : roster(), pool = L.filter(n => !st.played.includes(n)), src = pool.length ? pool : L, p = src[Math.floor(Math.random() * src.length)]; st.played.push(p); return p; }
+  function stopT() { clearInterval(tmr); tmr = null; }
+  function newQ() { const f = fact(); st.opts = shuffle([f[1], ...shuffle(R.people.filter(x => x !== f[1])).slice(0, 3)]); st.ans = null; st.who = pickPlayer(gid()); left = R.sec; stopT();
+    tmr = setInterval(() => { left--; const t = $("#rlT"); if (t) { t.textContent = left; t.parentElement.style.setProperty("--p", left / R.sec); } if (left <= 0) answer(null); }, 1000); draw(); }
+  function answer(o) { if (st.ans !== null) return; stopT(); const f = fact(), g = gid(); st.ans = o === null ? "⏰" : o;
+    if (o === f[1]) { st.pos[g] = Math.min(R.goal, st.pos[g] + 1); confetti(50); toast(`🪜 ${GN[g]} +1 саты`); }
+    if (st.pos[g] >= R.goal || st.i + 1 >= R.facts.length) st.over = true; draw(); }
+  function next() { st.i++; st.turn++; newQ(); }
+  function places() { return [...G].sort((a, b) => st.pos[b.id] - st.pos[a.id]); }
+  function draw() { if (!st) { box.innerHTML = `<div class="rl-start"><h3>🪜 «Сатыға шық!» — тарихи эстафета</h3><p>Топтар кезекпен тақтаға шығады: <b>Бірлік → Ынтымақ → Береке</b>. Әр топтан оқушы бір реттен шақырылады. Экрандағы дерек кімге тиесілі? <b>${R.sec} секундта</b> дұрыс тұлғаны таңда — тобың бір саты көтеріледі. Сатының басына (<b>${R.goal}</b> саты) бірінші шыққан топ жеңеді!</p><button class="btn gold big" id="rlGo">▶ Сайысты бастау</button></div>`; return; }
+    const f = fact(), g = gid(), lad = G.map(x => `<div class="rl-lane" style="--c:${x.color}"><div class="rl-top">🏆</div>${Array.from({ length: R.goal }, (_, k) => `<div class="rl-step ${st.pos[x.id] > R.goal - 1 - k ? "on" : ""}"></div>`).join("")}<div class="rl-tok" style="bottom:calc(${st.pos[x.id] / R.goal} * (100% - 96px) + 40px)">${x.name.slice(0, 3)}</div><b>${x.name}<em>${st.pos[x.id]}/${R.goal}</em></b></div>`).join("");
+    let right;
+    if (st.over) { const pl = places(); right = `<div class="rl-win"><div class="rl-cup">🏆</div><h3>«${pl[0].name}» тобы жеңді!</h3><ol>${pl.map((x, k) => `<li style="--c:${x.color}"><b>${k + 1}-орын · ${x.name}</b><span>${st.pos[x.id]} саты · +${3 - k} ⭐</span></li>`).join("")}</ol>
+      ${st.paid ? `<p class="muted">Жұлдыздар қосылды.</p>` : `<button class="btn gold" id="rlPay">⭐ Жұлдыздарды топтарға қосу</button>`}<button class="btn glass" id="rlAgain">↺ Қайта бастау</button></div>`; }
+    else { const ok = st.ans !== null && st.ans === f[1];
+      right = `<div class="rl-q"><div class="rl-who" style="--c:${GC[g]}"><span>Кезек: <b>«${GN[g]}» тобы</b></span><span class="rl-name">🎤 ${esc(st.who)}</span><span class="rl-timer" style="--p:${st.ans === null ? left / R.sec : 0}"><i id="rlT">${st.ans === null ? left : "—"}</i></span></div>
+        <small>${st.i + 1}-дерек · Кімге тиесілі?</small><p class="rl-fact">«${f[0]}»</p>
+        <div class="rl-opts">${st.opts.map(o => `<button data-o="${o}" class="${st.ans === null ? "" : o === f[1] ? "ok" : o === st.ans ? "bad" : "dim"}" ${st.ans === null ? "" : "disabled"}>${face(o, "r")}<b>${o}</b></button>`).join("")}</div>
+        ${st.ans === null ? "" : `<div class="rl-fb ${ok ? "good" : ""}"><b>${ok ? "✅ Дұрыс! Тобың бір саты көтерілді." : st.ans === "⏰" ? "⏰ Уақыт бітті." : "❌ Қате."}</b> Дұрыс жауап: <b>${f[1]}</b>.<button class="btn primary" id="rlNext">Келесі топ →</button></div>`}</div>`; }
+    box.innerHTML = `<div class="rl"><div class="rl-ladders">${lad}</div>${right}</div>`; }
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "rlGo" || b.id === "rlAgain") { st = fresh(); newQ(); return; }
+    if (b.dataset.o) return answer(b.dataset.o);
+    if (b.id === "rlNext") return next();
+    if (b.id === "rlPay") { places().forEach((x, k) => add(x.id, 3 - k)); st.paid = true; confetti(160); draw(); } });
+  addEventListener("hashchange", () => { if (location.hash !== "#relay") stopT(); });
+  draw();
 })();
 
 /* 5. Билер соты */
