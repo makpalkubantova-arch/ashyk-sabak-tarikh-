@@ -334,39 +334,6 @@ $("#feat").innerHTML = `<h3 class="sub">Жіктелудің басты ерек
   $("#pstGo").onclick = () => { const o = shuffle(G); $("#pstOrder").innerHTML = o.map((g, i) => `<span style="background:${g.color};animation-delay:${i * 200}ms">${i + 1}. ${g.name}</span>`).join(""); confetti(40); };
 })();
 
-/* 4б. Сайыс: «Сатыға шық!» — топтар кезекпен, әр топтан оқушы бір реттен; дұрыс жауап — бір саты жоғары */
-(() => { const R = DATA.relay, box = $("#relayBox"); let st = null, tmr = null, left = 0;
-  const fresh = () => ({ i: 0, turn: 0, pos: { uly: 0, orta: 0, kishi: 0 }, order: shuffle(R.facts.map((_, k) => k)), played: [], ans: null, opts: null, who: null, over: false, paid: false });
-  const gid = () => G[st.turn % 3].id, fact = () => R.facts[st.order[st.i % st.order.length]];
-  function pickPlayer(g) { const L = GRP ? GRP[g] : roster(), pool = L.filter(n => !st.played.includes(n)), src = pool.length ? pool : L, p = src[Math.floor(Math.random() * src.length)]; st.played.push(p); return p; }
-  function stopT() { clearInterval(tmr); tmr = null; }
-  function newQ() { const f = fact(); st.opts = shuffle([f[1], ...shuffle(R.people.filter(x => x !== f[1])).slice(0, 3)]); st.ans = null; st.who = pickPlayer(gid()); left = R.sec; stopT();
-    tmr = setInterval(() => { left--; const t = $("#rlT"); if (t) { t.textContent = left; t.parentElement.style.setProperty("--p", left / R.sec); } if (left <= 0) answer(null); }, 1000); draw(); }
-  function answer(o) { if (st.ans !== null) return; stopT(); const f = fact(), g = gid(); st.ans = o === null ? "⏰" : o;
-    if (o === f[1]) { st.pos[g] = Math.min(R.goal, st.pos[g] + 1); confetti(50); toast(`🪜 ${GN[g]} +1 саты`); }
-    if (st.pos[g] >= R.goal || st.i + 1 >= R.facts.length) st.over = true; draw(); }
-  function next() { st.i++; st.turn++; newQ(); }
-  function places() { return [...G].sort((a, b) => st.pos[b.id] - st.pos[a.id]); }
-  function draw() { if (!st) { box.innerHTML = `<div class="rl-start"><h3>🪜 «Сатыға шық!» — тарихи эстафета</h3><p>Топтар кезекпен тақтаға шығады: <b>Бірлік → Ынтымақ → Береке</b>. Әр топтан оқушы бір реттен шақырылады. Экрандағы дерек кімге тиесілі? <b>${R.sec} секундта</b> дұрыс тұлғаны таңда — тобың бір саты көтеріледі. Сатының басына (<b>${R.goal}</b> саты) бірінші шыққан топ жеңеді!</p><button class="btn gold big" id="rlGo">▶ Сайысты бастау</button></div>`; return; }
-    const f = fact(), g = gid(), lad = G.map(x => `<div class="rl-lane" style="--c:${x.color}"><div class="rl-top">🏆</div>${Array.from({ length: R.goal }, (_, k) => `<div class="rl-step ${st.pos[x.id] > R.goal - 1 - k ? "on" : ""}"></div>`).join("")}<div class="rl-tok" style="bottom:calc(${st.pos[x.id] / R.goal} * (100% - 96px) + 40px)">${x.name.slice(0, 3)}</div><b>${x.name}<em>${st.pos[x.id]}/${R.goal}</em></b></div>`).join("");
-    let right;
-    if (st.over) { const pl = places(); right = `<div class="rl-win"><div class="rl-cup">🏆</div><h3>«${pl[0].name}» тобы жеңді!</h3><ol>${pl.map((x, k) => `<li style="--c:${x.color}"><b>${k + 1}-орын · ${x.name}</b><span>${st.pos[x.id]} саты · +${3 - k} ⭐</span></li>`).join("")}</ol>
-      ${st.paid ? `<p class="muted">Жұлдыздар қосылды.</p>` : `<button class="btn gold" id="rlPay">⭐ Жұлдыздарды топтарға қосу</button>`}<button class="btn glass" id="rlAgain">↺ Қайта бастау</button></div>`; }
-    else { const ok = st.ans !== null && st.ans === f[1];
-      right = `<div class="rl-q"><div class="rl-who" style="--c:${GC[g]}"><span>Кезек: <b>«${GN[g]}» тобы</b></span><span class="rl-name">🎤 ${esc(st.who)}</span><span class="rl-timer" style="--p:${st.ans === null ? left / R.sec : 0}"><i id="rlT">${st.ans === null ? left : "—"}</i></span></div>
-        <small>${st.i + 1}-дерек · Кімге тиесілі?</small><p class="rl-fact">«${f[0]}»</p>
-        <div class="rl-opts">${st.opts.map(o => `<button data-o="${o}" class="${st.ans === null ? "" : o === f[1] ? "ok" : o === st.ans ? "bad" : "dim"}" ${st.ans === null ? "" : "disabled"}>${face(o, "r")}<b>${o}</b></button>`).join("")}</div>
-        ${st.ans === null ? "" : `<div class="rl-fb ${ok ? "good" : ""}"><b>${ok ? "✅ Дұрыс! Тобың бір саты көтерілді." : st.ans === "⏰" ? "⏰ Уақыт бітті." : "❌ Қате."}</b> Дұрыс жауап: <b>${f[1]}</b>.<button class="btn primary" id="rlNext">Келесі топ →</button></div>`}</div>`; }
-    box.innerHTML = `<div class="rl"><div class="rl-ladders">${lad}</div>${right}</div>`; }
-  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "rlGo" || b.id === "rlAgain") { st = fresh(); newQ(); return; }
-    if (b.dataset.o) return answer(b.dataset.o);
-    if (b.id === "rlNext") return next();
-    if (b.id === "rlPay") { places().forEach((x, k) => add(x.id, 3 - k)); st.paid = true; confetti(160); draw(); } });
-  addEventListener("hashchange", () => { if (location.hash !== "#relay") stopT(); });
-  draw();
-})();
-
 /* 5. Билер соты */
 (() => { const C = DATA.court; let i = 0, ans = {}, who = null;
   window.addEventListener("picked", e => { if (cur === ST.findIndex(s => s.id === "court")) { who = e.detail; draw(); } });
@@ -414,26 +381,79 @@ $$("#ctabs button").forEach(b => b.onclick = () => { $$("#ctabs button").forEach
   draw();
 })();
 
-/* 6. Тест: «Бәйге» */
-let race = { uly: 0, orta: 0, kishi: 0 };
-function drawRace() { const N = DATA.quiz.length;
-  $("#baige").innerHTML = `<div class="track">${G.map(g => `<div class="lane" style="--c:${g.color}"><span class="ln">${g.name}</span><div class="bg-road"><span class="horse" style="left:calc(${Math.min(1, race[g.id] / Math.max(3, N / 2)) * 92}% )">${icon("🐎", "ico3d horse")}</span></div><span class="fin">🏁</span><b class="rs">${race[g.id]}</b></div>`).join("")}</div><p class="muted small">Тақтаға шақырылған оқушы дұрыс жауап берсе, оның тобының тұлпары алға шабады!</p>`; }
-drawRace();
-/* 6. Тест */
-let qi = 0, qa = {}, qwho = null;
-window.addEventListener("picked", e => { if (cur === ST.findIndex(s => s.id === "quiz")) { qwho = e.detail; quizDraw(); } });
-function quizDraw() { const Q = DATA.quiz, ok = Object.entries(qa).filter(([i, a]) => Q[i][2] === a).length;
-  if (qi >= Q.length) { $("#quiz").innerHTML = `<div class="qend"><div class="big">${ok} / ${Q.length}</div><p>Ұпайды топқа қосу:</p><div class="addrow">${addBtns(Math.max(1, Math.round(ok / 2)))}</div><button class="btn glass" id="qAgain">↺ Қайта бастау</button></div>`; if (ok >= 6) confetti(); return; }
-  const q = Q[qi], a = qa[qi];
-  $("#quiz").innerHTML = `<div class="qtop"><span>${qi + 1}-СҰРАҚ · ${Q.length}-ТЕН</span><span>${qwho ? "🎤 " + esc(qwho.name) + (qwho.g ? " · " + GN[qwho.g] : "") : `<button class="btn gold" id="qPick">🎲 Тақтаға шақыру</button>`}</span><span>✅ ${ok}</span></div><div class="qbar"><i style="width:${qi / Q.length * 100}%"></i></div><div class="q">${q[0]}</div>
-    <div class="opts">${q[1].map((o, j) => `<button data-o="${j}" class="${a == null ? "" : j === q[2] ? "ok" : j === a ? "bad" : "dim"}" ${a == null ? "" : "disabled"}><i>${"ABCD"[j]}</i>${o}</button>`).join("")}</div>
-    ${a == null ? "" : `<div class="row gap" style="justify-content:flex-end;margin-top:14px"><b class="qfb">${a === q[2] ? "✅ Дұрыс!" : "❌ Дұрыс жауап: " + q[1][q[2]]}</b><button class="btn primary" id="qNext">${qi < Q.length - 1 ? "Келесі →" : "Нәтиже 🏁"}</button></div>`}`; }
-$("#quiz").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "qPick") { openPick(); return; }
-  if (b.dataset.o != null) { qa[qi] = +b.dataset.o; if (qa[qi] === DATA.quiz[qi][2]) { confetti(30); if (qwho) addMark(qwho.name, "test"); if (qwho && qwho.g) { score[qwho.g]++; drawScore(); race[qwho.g]++; drawRace(); } } quizDraw(); }
-  if (b.id === "qNext") { qi++; qwho = null; quizDraw(); }
-  if (b.id === "qAgain") { qi = 0; qa = {}; race = { uly: 0, orta: 0, kishi: 0 }; drawRace(); quizDraw(); } });
-quizDraw();
+/* 6. Бекіту: «Көкпар» — тест сұрақтары мен жіктеу карточкалары. Топтар кезекпен, әр топтан оқушы бір реттен; дұрыс жауап серкені тобыңның қазанына тартады */
+(() => { const R = DATA.relay, box = $("#relayBox"); let st = null, tmr = null, left = 0, drag = null, shown = null, anim = null;
+  const W = 640, H = 330, CN = [[88, 250], [320, 62], [552, 250]], CE = [320, 188];
+  const deck = () => { const c = shuffle(R.facts).map(f => ({ t: "c", q: f[0], a: f[1] })), q = shuffle(DATA.quiz).map(x => ({ t: "q", q: x[0], o: x[1], a: String(x[2]) })), d = [];
+    for (let k = 0; k < Math.max(c.length, q.length); k++) { if (c[k]) d.push(c[k]); if (q[k]) d.push(q[k]); } return d; };
+  const fresh = () => ({ turn: 0, sc: { uly: 0, orta: 0, kishi: 0 }, deck: deck(), played: [], ans: null, who: null, over: false, paid: false, hit: null });
+  const gid = () => G[st.turn % 3].id, card = () => st.deck[st.turn % st.deck.length], BN = Object.fromEntries(R.bins.map(b => [b[0], b]));
+  function pickPlayer(g) { const L = GRP ? GRP[g] : roster(), pool = L.filter(n => !st.played.includes(n)), src = pool.length ? pool : L; if (!src.length) return null; const p = src[Math.floor(Math.random() * src.length)]; st.played.push(p); return p; }
+  const stopT = () => { clearInterval(tmr); tmr = null; };
+  /* серкенің орны: әр топтың орташадан артық ұпайы серкені өз қазанына тартады */
+  function target() { const s = st ? G.map(g => st.sc[g.id]) : [0, 0, 0], m = (s[0] + s[1] + s[2]) / 3; let x = CE[0], y = CE[1];
+    s.forEach((v, k) => { x += (v - m) / R.reach * (CN[k][0] - CE[0]); y += (v - m) / R.reach * (CN[k][1] - CE[1]); });
+    let best = 0; CN.forEach((c, k) => { const dx = c[0] - CE[0], dy = c[1] - CE[1], t = ((x - CE[0]) * dx + (y - CE[1]) * dy) / (dx * dx + dy * dy); if (t > best) best = t; });
+    if (best > .86) { x = CE[0] + (x - CE[0]) * .86 / best; y = CE[1] + (y - CE[1]) * .86 / best; } return [x, y]; }
+  const atGoal = () => { const s = G.map(g => st.sc[g.id]); return s.some((v, k) => s.every((w, j) => j === k || v - w >= R.reach)); };
+  function newQ() { st.ans = null; st.hit = null; st.who = pickPlayer(gid()); left = R.sec; stopT();
+    tmr = setInterval(() => { left--; const t = $("#sqT"); if (t) { t.textContent = left; t.parentElement.style.setProperty("--p", left / R.sec); } if (left <= 0) answer("⏰"); }, 1000); draw(); }
+  function answer(b) { if (!st || st.ans !== null || st.over) return; stopT(); const c = card(), g = gid(); st.ans = b;
+    if (b === c.a) { st.sc[g]++; st.hit = g; confetti(40); toast(`🐎 «${GN[g]}» серкені өзіне тартты!`); if (st.who) addMark(st.who, "test"); }
+    if ((st.turn + 1) % 3 === 0 && (atGoal() || (st.turn + 1) / 3 >= R.rounds)) st.over = true;
+    draw(); }
+  const places = () => [...G].sort((a, b) => st.sc[b.id] - st.sc[a.id]), rank = id => 1 + G.filter(x => st.sc[x.id] > st.sc[id]).length;
+  function arena() { const [sx, sy] = shown || target();
+    return `<div class="kp-arena"><svg viewBox="0 0 ${W} ${H}" id="kpSvg">
+      <defs><radialGradient id="kpDust"><stop offset="0" stop-color="#e9c98f" stop-opacity=".55"/><stop offset="1" stop-color="#e9c98f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="kpSer" cx=".4" cy=".35"><stop offset="0" stop-color="#d9b27a"/><stop offset=".6" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2c12"/></radialGradient></defs>
+      <ellipse cx="320" cy="180" rx="300" ry="138" class="kp-ring"/><polygon points="${CN.map(c => c.join(",")).join(" ")}" class="kp-tri"/>
+      <circle cx="${CE[0]}" cy="${CE[1]}" r="16" class="kp-mid"/>
+      ${G.map((g, k) => { const [cx, cy] = CN[k], win = st && st.over && st.ans === null && rank(g.id) === 1 && G.some(x => rank(x.id) > 1);
+        return `<g class="kp-goal${win ? " win" : ""}${st && !st.over && gid() === g.id ? " act" : ""}" style="--c:${g.color}"><circle cx="${cx}" cy="${cy}" r="40" class="kz"/><circle cx="${cx}" cy="${cy}" r="30" class="kz2"/>
+          <text x="${cx}" y="${cy + 6}" class="kp-sc">${st ? st.sc[g.id] : 0}</text><text x="${cx}" y="${cy + (k === 1 ? -48 : 64)}" class="kp-nm">${g.name}</text></g>`; }).join("")}
+      <g id="kpRopes">${G.map((g, k) => `<line class="kp-rope" style="--c:${g.color}" data-k="${k}"/>`).join("")}</g>
+      <g id="kpRiders">${G.map((g, k) => `<g class="kp-rider${st && st.hit === g.id ? " jerk" : ""}" data-k="${k}" style="--c:${g.color}"><ellipse rx="26" ry="6" cy="26" fill="rgba(0,0,0,.35)"/><image href="icons/1f40e.webp" x="-30" y="-34" width="60" height="60" ${CN[k][0] > CE[0] ? 'transform="scale(-1,1)"' : ""}/><circle r="7" cy="-30" fill="var(--c)" stroke="#fff1b8" stroke-width="2"/></g>`).join("")}</g>
+      <g id="kpSerke" transform="translate(${sx},${sy})"><circle r="46" fill="url(#kpDust)" class="kp-dust"/><ellipse rx="22" ry="14" fill="url(#kpSer)" stroke="#2a1608" stroke-width="2"/><path d="M-14 -6q6 -6 12 0M2 -8q6 -6 12 0M-8 6q6 4 14 0" stroke="#f3dcae" stroke-width="2" fill="none"/></g>
+    </svg></div>`; }
+  function place(x, y) { const s = $("#kpSerke"); if (!s) return; s.setAttribute("transform", `translate(${x},${y})`);
+    box.querySelectorAll(".kp-rider").forEach(r => { const k = +r.dataset.k, dx = CN[k][0] - x, dy = CN[k][1] - y, d = Math.hypot(dx, dy) || 1, rx = x + dx / d * Math.min(78, d * .62), ry = y + dy / d * Math.min(78, d * .62);
+      r.setAttribute("transform", `translate(${rx},${ry})`); const l = box.querySelector(`.kp-rope[data-k="${k}"]`); l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", rx); l.setAttribute("y2", ry - 22); }); }
+  function move() { const to = target(), from = shown || to; cancelAnimationFrame(anim); const t0 = performance.now(), D = 1100;
+    const step = now => { const p = Math.min(1, (now - t0) / D), e = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2); const x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * e; shown = [x, y]; place(x, y); if (p < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step); }
+  function draw() {
+    if (!st) { box.innerHTML = `<div class="sq">${arena()}<div class="sq-start"><h3>🐎 Бекіту: «Көкпар»</h3><p>Ортада серке тұр, үш топ оны үш жаққа тартады! Топтар кезекпен шығады: <b>${G.map(g => g.name).join(" → ")}</b>, әр топтан оқушы бір реттен. Карточкада не тест сұрағы, не белгі шығады: белгіні дұрыс жікке (<b>ақсүйектер, халық, тәуелділер</b>) апар, сұраққа дұрыс жауапты таңда. ${R.sec} секунд! Әр дұрыс жауап серкені тобыңның қазанына тартады. Серке қазанға жетсе немесе ${R.rounds} айналым біткенде кім көп тартса, сол жеңеді.</p><button class="btn gold big" id="sqGo">▶ Көкпарды бастау</button></div></div>`; place(...target()); return; }
+    const c = card(), g = gid(); let low;
+    if (st.over && st.ans === null) { const pl = places(); const top = pl.filter(x => rank(x.id) === 1); low = `<div class="sq-win"><h3>${top.length === 3 ? "🤝 Тең түсті! Серке ортада қалды" : `🏆 Серкені ${top.map(x => `«${x.name}»`).join(" мен ")} ${top.length > 1 ? "топтары" : "тобы"} алды!`}</h3><ol>${pl.map(x => `<li style="--c:${x.color}"><b>${rank(x.id)}-орын · ${x.name}</b><span>${st.sc[x.id]} дұрыс жауап · +${4 - rank(x.id)} ⭐</span></li>`).join("")}</ol>
+      <div>${st.paid ? `<span class="muted">Жұлдыздар қосылды ✓</span>` : `<button class="btn gold" id="sqPay">⭐ Жұлдыздарды топтарға қосу</button>`} <button class="btn glass" id="sqAgain">↺ Қайта бастау</button></div></div>`; }
+    else { const ok = st.ans === c.a, right = c.t === "c" ? `${BN[c.a][1]} ${BN[c.a][2]}` : c.o[+c.a];
+      const bins = c.t === "c" ? R.bins.map(b => [b[0], `<span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small>`, b[0]]) : c.o.map((o, j) => [String(j), `<i>${"ABCD"[j]}</i><b>${o}</b>`, "opt"]);
+      low = `<div class="sq-play"><div class="sq-who" style="--c:${GC[g]}"><span>Кезек: <b>«${GN[g]}»</b></span><span class="sq-name">🎤 ${st.who ? esc(st.who) : `<em class="muted">топқа бөліңіз</em>`}</span>
+          <span class="sq-timer" style="--p:${st.ans === null ? left / R.sec : 0}"><i id="sqT">${st.ans === null ? left : "—"}</i></span>
+          <small>${Math.floor(st.turn / 3) + 1}-айналым / ${R.rounds}</small><button class="btn glass sm" id="sqEnd" title="Сайысты аяқтау">🏁</button></div>
+        <div class="sq-mid"><div class="sq-card${st.ans === null ? "" : ok ? " good" : " bad"}" id="sqCard"><small>${c.t === "c" ? "🧩 Жікте: бұл қай топқа жатады?" : "⚡ Тест сұрағы"}</small><p>${c.q}</p>${st.ans === null ? `<em>☝ сүйреп апар немесе жауапты бас</em>` : ""}</div></div>
+        <div class="sq-bins n${bins.length}">${bins.map(b => `<button class="sq-bin ${b[2]}${st.ans === null ? "" : b[0] === c.a ? " ok" : b[0] === st.ans ? " bad" : " dim"}" data-b="${b[0]}" ${st.ans === null ? "" : "disabled"}>${b[1]}</button>`).join("")}</div>
+        ${st.ans === null ? "" : `<div class="sq-fb ${ok ? "good" : ""}"><b>${ok ? `✅ Дұрыс! Серке «${GN[g]}» қазанына жылжыды.` : st.ans === "⏰" ? "⏰ Уақыт бітті." : "❌ Қате."}</b> ${ok ? "" : `Дұрыс жауап: <b>${right}</b>.`}<button class="btn primary" id="sqNext">${st.over ? "Нәтиже 🏁" : "Келесі топ →"}</button></div>`}</div>`; }
+    box.innerHTML = `<div class="sq">${arena()}${low}</div>`; const [x, y] = shown || target(); place(x, y); move(); }
+  /* сүйреп апару: тінтуір, саусақ, интерактивті тақта */
+  box.addEventListener("pointerdown", e => { const c = e.target.closest("#sqCard"); if (!c || !st || st.ans !== null) return; e.preventDefault();
+    drag = { c, x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); c.classList.add("drag"); });
+  const binAt = (c, e) => { c.style.pointerEvents = "none"; const el = document.elementFromPoint(e.clientX, e.clientY); c.style.pointerEvents = ""; return el && el.closest(".sq-bin"); };
+  box.addEventListener("pointermove", e => { if (!drag) return; drag.c.style.transform = `translate(${e.clientX - drag.x}px,${e.clientY - drag.y}px) rotate(${(e.clientX - drag.x) / 40}deg)`;
+    const bin = binAt(drag.c, e); box.querySelectorAll(".sq-bin").forEach(b => b.classList.toggle("over", b === bin)); });
+  box.addEventListener("pointerup", e => { if (!drag) return; const c = drag.c; drag = null; const bin = binAt(c, e);
+    if (bin) answer(bin.dataset.b); else { c.classList.remove("drag"); c.style.transform = ""; box.querySelectorAll(".sq-bin").forEach(b => b.classList.remove("over")); } });
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "sqGo" || b.id === "sqAgain") { st = fresh(); shown = null; newQ(); return; }
+    if (b.dataset.b) return answer(b.dataset.b);
+    if (b.id === "sqNext") { if (st.over) { st.ans = null; st.hit = null; draw(); return; } st.turn++; return newQ(); }
+    if (b.id === "sqEnd") { stopT(); st.over = true; st.ans = null; st.hit = null; draw(); return; }
+    if (b.id === "sqPay") { G.forEach(x => add(x.id, 4 - rank(x.id))); st.paid = true; confetti(160); draw(); } });
+  addEventListener("hashchange", () => { if (location.hash !== "#quiz") stopT(); });
+  draw();
+})();
+
 
 /* 7. Рефлексия: «Киіз үй тігеміз» */
 let rc = store.get("ref", { shan: 0, uyq: 0, kere: 0 }), notes = store.get("notes", []), clsN = store.get("clsN", 20), yb = null;
