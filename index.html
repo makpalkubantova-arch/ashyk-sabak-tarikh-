@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дәстүрлі қазақ қоғамы · жақсартылған</title>
+<meta name="description" content="Қазақстан тарихы, 10-сынып: Дәстүрлі қазақ қоғамының әлеуметтік жіктелуінің ерекшеліктері. Интерактивті сабақ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme-geo.css">
+<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="nomad.css">
+<style>body.lite .bg .blob,body.lite .bg .bubbles,body.lite .bg .sheen,body.lite .bg .bird{display:none}body.lite .bg *{animation:none!important}#liteBtn.on{box-shadow:0 0 0 2px #ffd76a inset}</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span>
+  <span class="sheen"></span>
+  <div class="bubbles"></div>
+  <div class="flag-band"></div>
+  <svg class="bg-sun" viewBox="-110 -110 220 220" id="bgSun"></svg>
+  <svg class="bg-eagle" viewBox="0 0 400 140"><path id="eaglePath"/></svg>
+  <svg class="bird bd1" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd2" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd3" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd4" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd5" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+</div>
+
+<header class="topbar">
+  <button class="icon-btn side-toggle" id="sideToggle" title="Сабақ барысы">☰</button>
+  <a class="brand" href="#home" data-go="home">
+    <span class="brand-mark">✦</span>
+    <span class="brand-text"><b>Үш жүз · бір шаңырақ</b><small>Тарих · 10 «А»</small></span>
+  </a>
+  <div class="phasebar" id="phasebar"></div>
+  <div class="clock" id="clock" title="Сабақтың 45 минуттық сағаты">
+    <button id="clkPlay" title="Сабақты бастау">▶</button>
+    <div class="clk-in"><b id="clkTime">00:00</b><small id="clkPlan">45 мин · бастау үшін ▶</small></div>
+    <div class="clk-bar"><i id="clkBar"></i></div>
+  </div>
+  <div class="top-actions">
+    <a class="icon-btn" id="wsBtn" href="worksheets.html" target="_blank" title="Жұмыс парақтары мен ҚМЖ">📄</a>
+    <button class="icon-btn" id="liteBtn" title="Жеңіл режим: әлсіз компьютерге (анимация мен 3D сахнасыз). Қайта бассаңыз, толық режимге оралады">🍃</button>
+    <button class="icon-btn" id="resetBtn" title="Барлық нәтижені тазалау (келесі сыныпқа)">🧹</button>
+    <button class="icon-btn" id="fsBtn" title="Толық экран">⛶</button>
+  </div>
+</header>
+<div class="side-scrim" id="sideScrim"></div>
+<aside class="side glass" id="side"><div class="side-in" id="sideList"></div></aside>
+
+<div class="timer" id="timer" hidden>
+  <svg viewBox="0 0 120 120"><circle class="t-bg" cx="60" cy="60" r="52"/><circle class="t-fg" id="tRing" cx="60" cy="60" r="52"/></svg>
+  <div class="t-time" id="tTime">00:00</div>
+  <div class="t-ctl"><button id="tPlay" title="Бастау">▶</button><button id="tReset" title="Қайта">↺</button><button id="tPlus" title="+1 минут">+1</button></div>
+</div>
+
+<main id="stages">
+
+<!-- БАСТЫ БЕТ -->
+<section class="stage" id="st-home">
+  <div class="hero-globe hero-art" id="heroArt" aria-label="Киіз үй"></div>
+  <div class="hero">
+    <div class="eyebrow">Қазақстан тарихы · 10-сынып · «Дәстүрлі қазақ қоғамы: этникалық құрылымы және әлеуметтік ұйымдасуы» бөлімі</div>
+    <h1 class="mega"><span class="l1">Дәстүрлі қазақ қоғамының</span><span class="l2 l2s">ӘЛЕУМЕТТІК</span><span class="l3">ЖІКТЕЛУІ</span></h1>
+    <p class="hero-sub">Ерекшеліктері: <b>ақсүйек · қарасүйек · үш жүз</b></p>
+    <div class="meta-chips"><span>🎓 10 «А» сынып</span><span>⏱ 45 минут</span><span>📖 Оқулық</span><span>🌳 Шежіре · 3D тарихи карта</span></div>
+    <div class="hero-cta">
+      <button class="btn primary big" data-go="card">Сабақты бастау →</button>
+      <button class="btn glass big" data-go="hw">🌳 Шежіре мен карта</button>
+    </div>
+    <p class="teacher">Үш жүз — бір шаңырақтың астында</p>
+  </div>
+</section>
+
+<!-- 1. ШАҢЫРАҚ -->
+<section class="stage" id="st-card">
+  <div class="stage-head"><h2>Бір шаңырақ: топқа бөлу</h2></div>
+  <div class="grid two">
+    <div class="glass pad">
+      <h3 class="sub">🎲 Кездейсоқ топқа бөлу: «Бірлік», «Ынтымақ», «Береке»</h3>
+      <p class="muted">Сынып тізімін бір рет енгізіңіз. Батырманы басқанда оқушылар үш топқа кездейсоқ бөлінеді.</p>
+      <div class="row gap wrap"><button class="btn gold" id="grpGo">🎲 Кездейсоқ бөлу</button><button class="btn glass" id="namesBtn">📝 Сынып тізімі</button></div>
+      <div class="gcols" id="gcols"></div>
+    </div>
+    <div class="glass pad">
+      <h3 class="sub">🏠 «Шаңырақ көтеру»</h3>
+      <p class="muted">Әр топ өз карточкасын ашып, мақалды оқиды да, мағынасын бір сөйлеммен айтады. Сабақ соңында осы шаңыраққа қайта ораламыз.</p>
+      <div class="prov" id="prov"></div>
+    </div>
+  </div>
+  <div class="goals glass pad">
+    <div><small>📌 Сабақтың тақырыбы</small><b>Дәстүрлі қазақ қоғамының әлеуметтік жіктелуінің ерекшеліктері</b></div>
+    <div><small>🎯 Оқу мақсаты</small><p>Дәстүрлі қазақ қоғамының әлеуметтік құрылымын сипаттау және оның ерекшеліктерін түсіндіру.</p></div>
+    <div><small>✅ Сабақ мақсаты</small><ul><li><b>Барлығы:</b> қоғамдағы әлеуметтік топтарды атайды.</li><li><b>Көбі:</b> әр топтың құқығы мен рөлін түсіндіреді.</li><li><b>Кейбірі:</b> әлеуметтік сатыда жоғары көтерілу мүмкіндігін дәлелдеп бағалайды.</li></ul></div>
+    <div><small>📏 Бағалау критерийі</small><p>Ақсүйектер мен халықтың әлеуметтік топтарын ажыратады, олардың құқықтары мен қоғамдағы рөлін сипаттайды.</p><small>🧠 Ойлау дағдылары</small><p>Білу · түсіну · қолдану · талдау</p><small>💎 Құндылық</small><p>Бірлік пен ынтымақ, тарихи сана</p></div>
+  </div>
+</section>
+
+<!-- 2. ҮЙ ТАПСЫРМАСЫ -->
+<section class="stage" id="st-hw">
+  <div class="stage-head"><h2>Үй тапсырмасын тексеру: ру-тайпалық құрылым</h2></div>
+  <div class="hwq-road" id="hwRoad"></div>
+  <div class="hwq glass" id="hwBox"></div>
+  <div class="zg" id="zgBlock">
+    <div class="zg-globe glass"><div class="zmap ztree on" id="zTree"></div><div class="zmap" id="zMap"></div><div class="zmap ztour" id="zTour"><div class="tcap" id="tCap"></div><button class="btn gold tplay" id="tPlay2">✈️ Саяхатты бастау</button></div>
+      <div class="zview"><button id="vTree" class="on">🌳 Шежіре бәйтерегі</button><button id="vTour">🏔 3D тарихи карта</button><button id="vMap">🗺 Карта</button></div></div>
+    <div class="zg-side">
+      <div class="zg-btns">
+        <button class="btn gold big" id="zAll">✈️ Үш жүзді аралау</button>
+        <button class="btn zb" data-z="uly">Ұлы жүз</button>
+        <button class="btn zb" data-z="orta">Орта жүз</button>
+        <button class="btn zb" data-z="kishi">Кіші жүз</button>
+        <button class="btn glass" id="zClear">↺ Тазарту</button>
+      </div>
+      <div class="zinfo glass" id="zInfo"></div>
+    </div>
+  </div>
+  <p class="note">Жүздердің шекарасы шамамен, XVIII ғасырдағы көшіп-қону аймақтары бойынша көрсетілген. Қала атаулары қазіргі.</p>
+</section>
+
+<!-- 3. БЕЙНЕ -->
+<section class="stage" id="st-video">
+  <div class="stage-head"><h2>Бейнені көріп, сұраққа жауап тап</h2></div>
+  <div class="vid2">
+    <div class="vplayer glass"><video class="vreal" id="vReal" src="media/video.mp4" poster="media/dala-kiiz-ui.jpg" controls preload="metadata" playsinline></video>
+      <div class="vctl"><button class="btn gold" id="vPlay">▶ Бейнені қосу (2:15, дауысты)</button></div></div>
+    <div class="vtasks" id="vTasks"></div>
+  </div>
+</section>
+
+<!-- 4. ЖАҢА САБАҚ -->
+<section class="stage" id="st-new">
+  <div class="stage-head"><h2>Топтық зерттеу және шағын постер</h2></div>
+  <div class="poster glass pad" id="posterBox"></div>
+  <h3 class="sub res-h">📚 Зерттеуге арналған дереккөздер: әлеуметтік саты</h3>
+  <div class="cast glass" id="cast"><img src="media/keiipkerler.jpg" alt="Дәстүрлі қоғамның кейіпкерлері"><div class="hs" id="castHs"></div><span class="cast-hint">👆 Кейіпкерді бас</span></div>
+  <div class="tiers" id="tiers"></div>
+  <div class="pcard glass" id="pcard"></div>
+  <figure class="council glass"><img src="media/han-kenesi.jpg" alt="Хан мен билер кеңесі">
+    <figcaption><small>👑 Билік пен ықпал</small><b>Хан мен билер кеңесі</b>
+    <p>Хан тек сұлтандар арасынан сайланды. Билер сұлтандармен бірге құрылтайларға қатысып, мемлекеттік мәселелер бойынша өз пікірін білдірді, ал ықпалды билер ханның жанындағы билер кеңесіне кірді. Халық жиналыстарында ақсақалдар ханның немесе сұлтанның сол жағындағы құрметті орынды иеленді.</p>
+    <div class="chips"><span>👑 Хан — сұлтандардан</span><span>⚖️ Билер — билер соты мен кеңес</span><span>🕊 Ақсақалдар — бітімгер</span></div>
+    <p class="q">🤔 Ойлан: неге хан билердің пікірімен санасты?</p></figcaption></figure>
+  <div class="feat" id="feat"></div>
+</section>
+
+<!-- 5. БИЛЕР СОТЫ -->
+<section class="stage" id="st-court">
+  <div class="stage-head"><h2>Билер соты: дауды әділ шеш</h2></div>
+  <div class="ctabs" id="ctabs"><button data-m="court" class="on">⚖️ Билер соты</button><button data-m="kur">🏛 Құрылтай</button><button data-m="who">❓ Мен кіммін?</button></div>
+  <div class="court glass" id="courtBox"></div>
+  <div class="court glass" id="kurBox" hidden></div>
+  <div class="court glass" id="whoBox" hidden></div>
+</section>
+
+<!-- 6. ТЕСТ -->
+<section class="stage" id="st-quiz">
+  <div class="stage-head"><h2>Бекіту: «Бәйге» тесті</h2></div>
+  <div class="baige glass" id="baige"></div>
+  <div class="quizbox glass" id="quiz"></div>
+</section>
+
+<!-- 7. РЕФЛЕКСИЯ -->
+<section class="stage" id="st-reflect">
+  <div class="stage-head"><h2>Кері байланыс: «Киіз үй тігеміз»</h2></div>
+  <div class="ref2">
+    <div class="glass yb">
+      <div class="yb-host" id="yurtBuild"></div>
+      <div class="yb-bar"><div class="yb-fill" id="ybFill"></div><span id="ybTxt">0 / 20</span></div>
+      <div class="yb-step" id="ybStep">Кереге жайылуда…</div>
+    </div>
+    <div class="glass pad">
+      <p class="lead2">Әр оқушы өз деңгейін таңдайды. Сынып болып киіз үйді бірге тігеміз: кереге → уық → шаңырақ → киіз.</p>
+      <div class="rlist" id="rlist"></div>
+      <div class="note-in"><input id="noteIn" maxlength="90" placeholder="Бір сөйлеммен ойыңды жаз (міндетті емес)…"><button class="btn gold" id="noteBtn">Жіберу</button></div>
+      <div class="notes" id="notes"></div>
+      <div class="ref-meta"><label>Оқушы саны <input id="clsN" type="number" min="5" max="40" value="20"></label><button class="btn glass" id="rres">↺ Қайта бастау</button></div>
+      <p class="say2">🗣️ Күрделі сұрақ: Қазақ хандығы дәуірінде әлеуметтік саты бойынша жоғары көтерілу мүмкіндігі туралы не айта аласыңдар?</p>
+      <p class="say2">🏠 Үйге: тақырыпты оқу және өз деңгейіңді таңда. <b>А:</b> әлеуметтік сатының суретін салып, топтарды жаз. <b>В:</b> сұлтан мен бидің құқығын салыстыратын кесте құр. <b>С:</b> халық ішінен шыққан бір би не батырдың жолы туралы 5–7 сөйлем жаз.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="gbar" id="gbar"></div>
+<button class="pick-fab" id="pickFab" title="Тақтаға кездейсоқ шақыру">🎲 Тақтаға шақыру</button>
+<div class="modal-x" id="pick" hidden><div class="pick-in glass"><button class="xbtn" id="pickClose">✕</button>
+  <h3>Шаңырақ кімді таңдайды?</h3><div class="wheel-wrap"><div class="wheel" id="wheel"></div><div class="wheel-ptr">▼</div></div>
+  <div class="pick-name" id="pickName">—</div><div class="row gap center"><button class="btn gold" id="pickSpin">🎲 Айналдыру</button></div></div></div>
+<div class="modal-x" id="names" hidden><div class="pick-in glass"><button class="xbtn" id="namesClose">✕</button>
+  <h3>📝 Сынып тізімі</h3><p class="muted">Әр оқушының атын жаңа жолдан жазыңыз. Тізім осы компьютерде сақталады.</p>
+  <textarea id="namesTa" rows="12" placeholder="Әлия&#10;Нұрлан&#10;Айгерім&#10;…"></textarea>
+  <div class="row gap center"><button class="btn gold" id="namesSave">Сақтау</button></div></div></div>
+<nav class="pager">
+  <button class="pg-btn" id="prevBtn" aria-label="Алдыңғы">←</button>
+  <span id="pgLabel"></span>
+  <button class="pg-btn" id="nextBtn" aria-label="Келесі">→</button>
+</nav>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="vendor/three.min.js"></script>
+<script src="data.js"></script>
+<script src="map-data.js"></script>
+<script src="globe-zhuz.js"></script>
+<script src="yurt-art.js"></script>
+<script src="portraits.js"></script>
+<script src="map3d-data.js"></script>
+<script src="scene3d.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>
