@@ -74,7 +74,7 @@ ST.forEach(s => {
   h2.insertAdjacentHTML("beforebegin", `<div class="meta"><span>🧭 Әдіс: <b>${m.method}</b></span><span>👥 Түрі: <b>${m.type}</b></span>${m.crit !== "—" ? `<span>📒 ${m.crit}</span>` : ""}${m.book ? `<span>📖 ${m.book}</span>` : ""}<span>⏱ ${dur(s)} мин · ${s.t[0]}–${s.t[1]}′</span></div>`);
   h2.innerHTML = `<span class="ph2">${PN[s.phase]}:</span> ${h2.textContent}`;
   h2.insertAdjacentHTML("afterend", `<p class="say">🗣️ ${m.say}</p>`);
-  hd.insertAdjacentHTML("afterend", `<div class="stu"><div class="q">📌 Тапсырма:</div>${m.stu.map((x, i) => `${i ? '<span class="ar">→</span>' : ""}<div class="step"><i>${i + 1}</i>${x}</div>`).join("")}</div>`);
+  hd.insertAdjacentHTML("afterend", `<div class="stu"><div class="q">📌 Тапсырма:</div>${m.stu.map((x, i) => `${i ? '<span class="ar">→</span>' : ""}<div class="step"><i>${i + 1}</i>${x}</div>`).join("")}${m.pts ? `<div class="pts">⭐ ${m.pts}</div>` : ""}</div>`);
 });
 
 /* бір экран = бір кезең (GitHub-тағы ашық сабақтардағыдай): қадамдар сол жақта, тапсырма ортада, ұзын кезеңдер қойындыларға бөлінеді */
@@ -156,7 +156,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const roster = () => NAMES.length ? NAMES : Array.from({ length: +(store.get("clsN", 20)) }, (_, i) => `${i + 1}-оқушы`);
 const groupOf = n => GRP ? Object.keys(GRP).find(k => GRP[k].includes(n)) : null;
 function drawGroups() { $("#gcols").innerHTML = G.map(g => `<div class="gcol" style="--c:${g.color}"><b>${g.name}</b>${GRP ? GRP[g.id].map((n, i) => `<span style="animation-delay:${i * 60}ms">${esc(n)}</span>`).join("") : `<em>Бөлінбеген</em>`}</div>`).join(""); }
-$("#grpGo").onclick = () => { const s = shuffle(roster()); GRP = { uly: [], orta: [], kishi: [] }; s.forEach((n, i) => GRP[G[i % 3].id].push(n)); store.set("grp", GRP); drawGroups(); confetti(80); toast("🎲 Топтар кездейсоқ бөлінді!"); };
+$("#grpGo").onclick = () => { const s = shuffle(roster()); GRP = { uly: [], orta: [], kishi: [] }; s.forEach((n, i) => GRP[G[i % 3].id].push(n)); store.set("grp", GRP); called = []; store.set("called", called); turn = 0; store.set("turn", 0); drawGroups(); window.drawMarks && drawMarks(); confetti(80); toast("🎲 Топтар кездейсоқ бөлінді!"); };
 $("#namesBtn").onclick = () => { $("#namesTa").value = NAMES.join("\n"); $("#names").hidden = false; };
 $("#namesClose").onclick = () => $("#names").hidden = true;
 $("#namesSave").onclick = () => { NAMES = $("#namesTa").value.split("\n").map(s => s.trim()).filter(Boolean); store.set("names", NAMES); $("#names").hidden = true; toast(`📝 ${NAMES.length} оқушы сақталды`); };
@@ -181,12 +181,22 @@ function drawWheel() { const L = roster(), n = L.length, C = 170, R1 = 86, R2 = 
     const lab = nm.length > 14 ? nm.slice(0, 13) + "…" : nm, fs = Math.min(n > 28 ? 9.5 : n > 20 ? 11 : 13, 50 / (lab.length * .6), (2 * Math.PI * 118 / n) * .62);
     return `<path d="M${x3} ${y3}L${x0} ${y0}A${R2} ${R2} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${R1} ${R1} 0 ${big} 0 ${x3} ${y3}Z" fill="url(#${red ? "shR" : "shF"})" opacity="${called.includes(nm) ? .38 : 1}"/><text transform="rotate(${am > 180 ? am + 90 : am - 90} ${C} ${C})" x="${am > 180 ? C - R1 - 14 : C + R1 + 14}" text-anchor="${am > 180 ? "end" : "start"}" y="${C + fs * .36}" font-size="${fs.toFixed(1)}" font-weight="800" fill="${red ? "#fff3d6" : "#4a1a08"}" style="font-family:Montserrat,Inter,sans-serif">${esc(lab)}</text>`; }).join("");
   $("#wheel").innerHTML = `<svg viewBox="0 0 340 340" style="transform:rotate(${wRot}deg)">${SH_DEFS}<circle cx="${C}" cy="${C}" r="169" fill="#3a0f08"/>${seg}${shanCore(n, R1, R2)}<circle cx="${C}" cy="${C}" r="${R2 + 5}" fill="none" stroke="#a3201c" stroke-width="9"/><circle cx="${C}" cy="${C}" r="${R2 + 5}" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="7 5"/><circle cx="${C}" cy="${C}" r="168" fill="none" stroke="#f2c14e" stroke-width="2.5"/></svg>`; }
-function openPick() { $("#pick").hidden = false; $("#pickName").textContent = "—"; drawWheel(); }
+function openPick() { $("#pick").hidden = false; $("#pickName").textContent = "—"; drawWheel(); drawTurn(); }
 $("#pickFab").onclick = openPick; $("#pickClose").onclick = () => $("#pick").hidden = true;
-$("#pickSpin").onclick = () => { const L = roster(); let pool = L.filter(n => !called.includes(n)); if (!pool.length) { called = []; pool = L; }
-  const nm = pool[Math.floor(Math.random() * pool.length)], i = L.indexOf(nm), n = L.length, target = 360 - ((i + .5) / n * 360);
+/* әділ кезек: топтар кезекпен (Бірлік → Ынтымақ → Береке), топ ішінде әр оқушы бір реттен шығады */
+let turn = store.get("turn", 0);
+function nextGroup() { if (!GRP) return null; for (let k = 0; k < 3; k++) { const g = G[(turn + k) % 3].id; if (GRP[g].some(n => !called.includes(n))) return g; } return null; }
+function fairPick() { const L = roster();
+  if (!GRP) { let pool = L.filter(n => !called.includes(n)); if (!pool.length) { called = []; pool = L; } return pool[Math.floor(Math.random() * pool.length)]; }
+  let g = nextGroup(); if (!g) { called = []; g = G[turn % 3].id; }
+  const pool = GRP[g].filter(n => !called.includes(n)); turn = (G.findIndex(x => x.id === g) + 1) % 3; store.set("turn", turn);
+  return pool[Math.floor(Math.random() * pool.length)]; }
+function drawTurn() { const t = $("#pickTurn"); if (!t) return; const g = nextGroup(), L = roster();
+  t.innerHTML = GRP ? (g ? `Кезек: <b style="color:${GC[g]}">«${GN[g]}» тобы</b> · шықпағандар: ${L.filter(n => !called.includes(n)).length}` : "Барлығы шықты — жаңа айналым басталады") : "⚠ Алдымен «Бір шаңырақ» бетінде топқа бөліңіз: сонда топтар кезекпен шығады"; }
+$("#pickSpin").onclick = () => { const L = roster();
+  const nm = fairPick(), i = L.indexOf(nm), n = L.length, target = 360 - ((i + .5) / n * 360);
   wRot = wRot - (wRot % 360) + 360 * 6 + target; const svg = $("#wheel svg"); svg.style.transition = "transform 4s cubic-bezier(.17,.67,.12,1)"; svg.style.transform = `rotate(${wRot}deg)`; $("#pickName").textContent = "…";
-  setTimeout(() => { called.push(nm); store.set("called", called); lastPick = { name: nm, g: groupOf(nm) }; $("#pickName").innerHTML = `🎉 ${esc(nm)}${lastPick.g ? ` <small style="color:${GC[lastPick.g]}">· ${GN[lastPick.g]}</small>` : ""}`; confetti(90); drawWheel(); window.dispatchEvent(new CustomEvent("picked", { detail: lastPick })); }, 4100); };
+  setTimeout(() => { called.push(nm); store.set("called", called); lastPick = { name: nm, g: groupOf(nm) }; $("#pickName").innerHTML = `🎉 ${esc(nm)}${lastPick.g ? ` <small style="color:${GC[lastPick.g]}">· ${GN[lastPick.g]}</small>` : ""}`; confetti(90); drawWheel(); drawTurn(); window.dispatchEvent(new CustomEvent("picked", { detail: lastPick })); }, 4100); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#pick").hidden = true; $("#names").hidden = true; } });
 
 /* 1. Шаңырақ */
@@ -212,7 +222,7 @@ $("#hwRoad").addEventListener("click", e => { const b = e.target.closest("button
 $("#hwBox").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.g) { HW.who = b.dataset.g; hwDraw(); return; }
   if (b.id === "hwShow") { HW.show = true; hwDraw(); }
-  if (b.id === "hwOk" || b.id === "hwNo") { const ok = b.id === "hwOk", g = HW.who || G[HW.i % 3].id; HW.res[HW.i] = { g, ok, n: HW.name || "" }; HW.who = null; HW.name = null; HW.show = true; if (ok) { score[g]++; drawScore(); confetti(60); } hwDraw(); }
+  if (b.id === "hwOk" || b.id === "hwNo") { const ok = b.id === "hwOk", g = HW.who || G[HW.i % 3].id; HW.res[HW.i] = { g, ok, n: HW.name || "" }; if (ok && HW.name) addMark(HW.name, "hw"); HW.who = null; HW.name = null; HW.show = true; if (ok) { score[g]++; drawScore(); confetti(60); } hwDraw(); }
   if (b.id === "hwPick") { openPick(); return; }
   if (b.id === "hwNext") { HW.i++; HW.who = null; HW.name = null; HW.show = !!HW.res[HW.i]; hwDraw(); }
   if (b.id === "hwDone") go("video"); });
@@ -335,7 +345,7 @@ $("#feat").innerHTML = `<h3 class="sub">Жіктелудің басты ерек
   $("#courtBox").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.id === "ctPick") return openPick();
     if (b.dataset.k != null) { i = +b.dataset.k; who = null; draw(); return; }
-    if (b.dataset.o != null) { ans[i] = +b.dataset.o; if (ans[i] === C[i].a) { confetti(60); if (who && who.g) { score[who.g]++; drawScore(); toast(`${GN[who.g]} +1 ⭐`); } } draw(); return; }
+    if (b.dataset.o != null) { ans[i] = +b.dataset.o; if (ans[i] === C[i].a) { confetti(60); if (who) addMark(who.name, "court"); if (who && who.g) { score[who.g]++; drawScore(); toast(`${GN[who.g]} +1 ⭐`); } } draw(); return; }
     if (b.id === "ctNext") { if (i < C.length - 1) { i++; who = null; draw(); } else go("quiz"); } });
   draw();
 })();
@@ -387,7 +397,7 @@ function quizDraw() { const Q = DATA.quiz, ok = Object.entries(qa).filter(([i, a
     ${a == null ? "" : `<div class="row gap" style="justify-content:flex-end;margin-top:14px"><b class="qfb">${a === q[2] ? "✅ Дұрыс!" : "❌ Дұрыс жауап: " + q[1][q[2]]}</b><button class="btn primary" id="qNext">${qi < Q.length - 1 ? "Келесі →" : "Нәтиже 🏁"}</button></div>`}`; }
 $("#quiz").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   if (b.id === "qPick") { openPick(); return; }
-  if (b.dataset.o != null) { qa[qi] = +b.dataset.o; if (qa[qi] === DATA.quiz[qi][2]) { confetti(30); if (qwho && qwho.g) { score[qwho.g]++; drawScore(); race[qwho.g]++; drawRace(); } } quizDraw(); }
+  if (b.dataset.o != null) { qa[qi] = +b.dataset.o; if (qa[qi] === DATA.quiz[qi][2]) { confetti(30); if (qwho) addMark(qwho.name, "test"); if (qwho && qwho.g) { score[qwho.g]++; drawScore(); race[qwho.g]++; drawRace(); } } quizDraw(); }
   if (b.id === "qNext") { qi++; qwho = null; quizDraw(); }
   if (b.id === "qAgain") { qi = 0; qa = {}; race = { uly: 0, orta: 0, kishi: 0 }; drawRace(); quizDraw(); } });
 quizDraw();
@@ -411,8 +421,30 @@ $("#clsN").onchange = () => { clsN = Math.max(5, Math.min(40, +$("#clsN").value 
 $("#rres").onclick = () => { rc = { shan: 0, uyq: 0, kere: 0 }; notes = []; drawRef.fired = 0; drawRef(); };
 drawRef();
 
+/* 📊 Бағалау журналы: оқушыға 10 балдық жиынтық баға, топқа орташа балл — тақтада бірден */
+const CR = DATA.marks;
+let MK = store.get("marks", {});
+function addMark(n, k, d = 1) { if (!n) return; const c = CR.find(x => x[0] === k); if (!c) return; const r = MK[n] = MK[n] || {}; r[k] = Math.max(0, Math.min(c[2], (r[k] || 0) + d)); store.set("marks", MK); drawMarks(); if (d > 0) toast(`📊 ${n}: +${d} (${c[1]})`); }
+const tot = n => CR.reduce((s, c) => s + ((MK[n] || {})[c[0]] || 0), 0);
+function drawMarks() { const box = $("#marksBody"); if (!box) return; const L = roster();
+  const lists = GRP ? G.map(g => [g, GRP[g.id]]) : [[{ id: "all", name: "Сынып", color: "#9a3a1e" }, L]];
+  box.innerHTML = lists.map(([g, ns]) => { const avg = ns.length ? ns.reduce((s, n) => s + tot(n), 0) / ns.length : 0;
+    return `<div class="mk-g" style="--c:${g.color}"><div class="mk-h"><b>${g.name}${g.id !== "all" ? " тобы" : ""}</b><span>Орташа: <em>${avg.toFixed(1)}</em> / 10</span></div>
+    <table><tr><th>Оқушы</th>${CR.map(c => `<th title="${c[3]}">${c[1]}<small>0–${c[2]}</small></th>`).join("")}<th>Балл</th></tr>
+    ${ns.map(n => { const t = tot(n); return `<tr><td>${esc(n)}</td>${CR.map(c => `<td><button class="mk-c v${(MK[n] || {})[c[0]] || 0}" data-n="${esc(n)}" data-k="${c[0]}">${(MK[n] || {})[c[0]] || 0}</button></td>`).join("")}<td><b class="mk-t ${t >= 8 ? "hi" : t >= 5 ? "mid" : t ? "lo" : ""}">${t || "—"}</b></td></tr>`; }).join("")}</table></div>`; }).join("");
+  $("#marksAll").textContent = L.length ? (L.reduce((s, n) => s + tot(n), 0) / L.length).toFixed(1) : "0"; }
+window.drawMarks = drawMarks;
+$("#marksBody").addEventListener("click", e => { const b = e.target.closest(".mk-c"); if (!b) return; const n = b.dataset.n, k = b.dataset.k, c = CR.find(x => x[0] === k), r = MK[n] = MK[n] || {}; r[k] = ((r[k] || 0) + 1) % (c[2] + 1); store.set("marks", MK); drawMarks(); });
+const openMarks = () => { drawMarks(); $("#marks").hidden = false; };
+$("#marksBtn").onclick = openMarks; $("#marksFab").onclick = openMarks; $("#marksClose").onclick = () => $("#marks").hidden = true;
+$("#marksCsv").onclick = () => { const rows = [["Аты-жөні", "Тобы", ...CR.map(c => c[1]), "Балл (10)"]].concat(roster().map(n => [n, GN[groupOf(n)] || "", ...CR.map(c => (MK[n] || {})[c[0]] || 0), tot(n)]));
+  const csv = "﻿" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\n");
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "bagalau-10-synyp.csv"; document.body.append(a); a.click(); a.remove(); } catch (e) { toast("Жүктеу мүмкін болмады"); } };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#marks").hidden = true; });
+drawMarks();
+
 /* барлығын тазалау */
-$("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "grp", "called"].forEach(k => store.set(k, null)); location.reload(); return; }
+$("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "grp", "called", "marks", "turn"].forEach(k => store.set(k, null)); location.reload(); return; }
   $("#resetBtn").dataset.arm = 1; toast("🧹 Тағы бір рет бассаңыз, барлық нәтиже тазаланады"); setTimeout(() => delete $("#resetBtn").dataset.arm, 3000); };
 
 const LITE = store.get("lite", false); document.body.classList.toggle("lite", LITE);

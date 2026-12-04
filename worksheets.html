@@ -3,147 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Жұмыс парақтары мен ҚМЖ · Дәстүрлі қазақ қоғамы · 10-сынып</title>
+<title>Жұмыс парақтары · Дәстүрлі қазақ қоғамы · 10-сынып</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Montserrat:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#9e2a1f;--gold:#c9952e;--ink:#2a160c;--line:#d9c3a0;--pale:#fbf4e6}
-*{box-sizing:border-box}
-body{margin:0;background:#6e2414;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
-.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:#3a0f08;color:#f2c14e;font:700 14px Montserrat}
-.bar a,.bar button{font:800 14px Montserrat;padding:9px 16px;border-radius:12px;border:1px solid #f2c14e;background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;text-decoration:none;cursor:pointer}
-.page{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:13mm 14mm 12mm;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
-.page::before{content:"";position:absolute;left:0;right:0;top:0;height:7mm;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--gold) 14px 20px,#3a0f08 20px 26px)}
-.page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3mm;background:var(--gold)}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:3mm;border-bottom:2px solid var(--gold);padding-bottom:6px}
-.hd h1{font:700 22px/1.15 "PT Serif",serif;color:var(--red);margin:0}
-.hd .no{font:800 13px Montserrat;color:#fff;background:var(--red);border-radius:999px;padding:5px 12px;white-space:nowrap}
-.who{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:8px 0 10px;font:600 12.5px Inter}
-.who span{border-bottom:1px solid #999;padding:3px 0}
-h2{font:700 16px "PT Serif",serif;color:var(--red);margin:12px 0 6px}
-.task{background:var(--pale);border-left:5px solid var(--gold);border-radius:8px;padding:7px 10px;margin:6px 0 8px}
+:root{--red:#8e1d16;--red2:#b3261e;--gold:#c9952e;--gold2:#f2c14e;--ink:#2a160c;--line:#dcc6a0;--pale:#fbf4e6;--paper:#fffdf8;--uly:#c0392b;--orta:#c9952e;--kishi:#1f8a96}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#5a1a0c url("media/yurt-ichi.jpg") center/cover fixed;font:13.5px/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(42,10,5,.95);color:#f2c14e;font:700 14px Montserrat;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.bar a,.bar button{font:800 13px Montserrat;padding:8px 14px;border-radius:12px;border:1px solid #f2c14e;background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;text-decoration:none;cursor:pointer}
+.bar a.ghost{background:transparent;color:#f2c14e}
+.page{width:210mm;min-height:297mm;margin:16px auto;background:var(--paper);padding:15mm 14mm 13mm;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
+.page::before{content:"";position:absolute;inset:0 0 auto 0;height:9mm;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='34' viewBox='0 0 48 34'%3E%3Crect width='48' height='34' fill='%238e1d16'/%3E%3Cpath d='M24 27c-5-1-9-5-9-10 0-4 3-7 6-7 2 0 4 2 4 4 0 1-1 2-2 2M24 27c5-1 9-5 9-10 0-4-3-7-6-7-2 0-4 2-4 4 0 1 1 2 2 2M24 27v5M0 32h48' fill='none' stroke='%23f2c14e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/auto 100%}
+.page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4mm;background:linear-gradient(90deg,var(--red),var(--gold) 50%,var(--red))}
+.corner{position:absolute;right:12mm;bottom:8mm;font:700 10px Montserrat;color:#a08860;letter-spacing:.08em}
+.hd{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:2mm;padding-bottom:8px;border-bottom:2.5px solid var(--gold)}
+.hd .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 40% 35%,#fff3c4,#f2c14e 60%,#a8781f);box-shadow:0 0 0 3px var(--red)}
+.hd h1{font:700 22px/1.1 "PT Serif",serif;color:var(--red);margin:0}.hd small{display:block;font:700 11px Montserrat;color:#8a6a3a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.hd .no{font:800 12px Montserrat;color:#fff;background:var(--red);border-radius:12px;padding:7px 12px;text-align:center;line-height:1.2}.hd .no b{display:block;font-size:18px;color:#f2c14e}
+.who{display:grid;grid-template-columns:2.2fr 1fr 1.2fr 1fr;gap:10px;margin:9px 0 10px;font:600 12px Inter;color:#6b4e2a}
+.who span{border-bottom:1.2px solid #b49a70;padding:3px 0}
+h2{font:700 15.5px "PT Serif",serif;color:var(--red);margin:12px 0 6px;display:flex;align-items:center;gap:8px}
+h2 .n{width:24px;height:24px;border-radius:50%;background:var(--red);color:#f2c14e;font:800 13px Montserrat;display:grid;place-items:center;flex:none}
+h2 .p{margin-left:auto;font:800 11px Montserrat;color:var(--red);background:#fbe7c4;border:1px solid var(--gold);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.task{background:var(--pale);border-left:5px solid var(--gold);border-radius:10px;padding:8px 11px;margin:6px 0 8px}
 table{width:100%;border-collapse:collapse;margin:4px 0 8px}
 th,td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left}
-th{background:#f6e7c8;font:700 12.5px Montserrat}
-td.blank{height:46px}
-.desc{border:1.5px dashed var(--gold);border-radius:10px;padding:7px 10px;margin-top:8px;font-size:12.5px}
-.desc b{color:var(--red)}
+th{background:linear-gradient(180deg,#f8e9c8,#efd9ad);font:800 11.5px Montserrat;color:#5a3a12}
+td.blank{height:44px}
+.desc{border:1.6px dashed var(--gold);border-radius:12px;padding:8px 11px;margin-top:8px;font-size:12.5px;background:#fffaf0}
+.desc>b{color:var(--red)}
 .desc table td,.desc table th{padding:4px 6px}
-.chk{display:inline-block;width:13px;height:13px;border:1.5px solid #555;border-radius:3px;vertical-align:-2px;margin-right:4px}
-.pyr{display:grid;gap:6px;margin:6px 0}
-.pyr div{margin:0 auto;border:2px solid var(--red);border-radius:10px;padding:8px;text-align:center;font:700 13px Montserrat;color:var(--red);background:#fff8ee}
-.pyr i{display:inline-block;min-width:92px;border-bottom:1.5px solid #666;margin:0 6px;height:18px}
-.cl{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:10px;align-items:center;margin:8px 0}
-.cl .c{grid-column:2;grid-row:2;border:3px solid var(--red);border-radius:50%;aspect-ratio:1.5;display:grid;place-items:center;text-align:center;font:700 15px "PT Serif",serif;color:var(--red);padding:10px;background:#fff8ee}
-.cl .r{border:1.5px solid var(--gold);border-radius:14px;height:78px}
-.q{margin:5px 0 7px}.q b{font-weight:700}.q .o{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-left:16px;font-size:13px}
-.lines i{display:block;border-bottom:1px solid #999;height:24px}
-.yurt-ref{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:center}
-.small{font-size:12px;color:#555}
-.key td,.key th{font-size:12px}
-.kmj td,.kmj th{font-size:11.5px;padding:5px 6px}
-.kmj td:first-child{font-weight:700;color:var(--red);width:17%}
-#wsMap{max-height:82mm}.q{margin:3px 0 4px}.q .o{font-size:12px}.yurt-ref{grid-template-columns:170px 1fr}.yurt-ref p{margin:3px 0}
+.chk{display:inline-block;width:14px;height:14px;border:1.6px solid #6b4e2a;border-radius:4px;vertical-align:-3px;margin-right:5px;background:#fff}
+.lines i{display:block;border-bottom:1px solid #b9a27c;height:25px}
+.q{margin:4px 0 6px;break-inside:avoid}.q b{font-weight:700}.q .o{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin:1px 0 0 14px;font-size:11.5px}.q{font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:11.5px;color:#6b5a40}
+.score{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#8e1d16,#b3261e);color:#fff;font:800 13px Montserrat}
+.score i{margin-left:auto;width:56px;height:30px;border-radius:8px;background:#fff;display:inline-block}
+.gtag{display:inline-block;font:800 11px Montserrat;color:#fff;padding:3px 10px;border-radius:99px;background:var(--c)}
+.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:6px 0}
+.tree div{border:2px solid var(--c);border-radius:14px;padding:6px;background:#fff}
+.tree b{display:block;font:800 12px Montserrat;color:var(--c)}.tree i{display:block;border-bottom:1.3px solid #999;height:22px;margin:2px 8px}
+.root{margin:4px auto 0;width:130px;border-radius:99px;background:var(--gold2);text-align:center;font:700 14px "PT Serif",serif;padding:4px;color:var(--red)}
+.poster{border:3px solid var(--c);border-radius:18px;padding:10px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:9px;height:198mm}
+.poster .t{grid-column:1/-1;text-align:center;border-radius:12px;padding:8px;background:#fbf4e6}
+.poster .t b{font:700 22px "PT Serif",serif;color:var(--c)}.poster .t small{display:block;font:700 11px Montserrat;color:#8a6a3a}
+.pb{border:1.6px dashed var(--c);border-radius:12px;padding:6px 9px;position:relative;min-height:36mm}
+.pb h4{margin:0 0 2px;font:800 12px Montserrat;color:var(--c)}.pb p{margin:0;font-size:11px;color:#8a7a60}
+.pb.big{grid-column:1/-1;min-height:46mm}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px;font:700 11.5px Montserrat}.roles span{border:1px solid var(--line);border-radius:10px;padding:5px 6px;background:var(--pale)}
+.jr td{height:21px;padding:2px 6px;font-size:12px}.jr td:first-child{width:28px;text-align:center;color:#8a6a3a}
+.jr th{text-align:center;font-size:10.5px}.jr th small{display:block;font-weight:600;color:#8a6a3a}
+.key td,.key th{font-size:11.5px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.scale div{border-radius:10px;padding:6px 8px;color:#fff;font:700 11.5px Montserrat}.scale b{display:block;font-size:16px}
+.cover{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(42,10,5,.55),rgba(42,10,5,.92)),url("media/keiipkerler.jpg") center/cover;color:#fff8e6}
+.cover h1{font:700 40px/1.1 "PT Serif",serif;color:#f2c14e;margin:10px 0}.cover p{font:600 15px Inter;margin:4px 0}
+.cover .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.cover .chips span{border:1px solid #f2c14e;border-radius:99px;padding:6px 14px;font:700 12.5px Montserrat;background:rgba(0,0,0,.35)}
+.cover table{width:86%;margin:16px auto 0;color:#fff8e6}.cover th{background:rgba(242,193,78,.9);color:#2a1a04}.cover td{border-color:rgba(242,193,78,.5);background:rgba(0,0,0,.4)}
 @media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;page-break-after:always}@page{size:A4;margin:0}}
 </style>
 </head>
 <body>
-<div class="bar">📄 Жұмыс парақтары мен ҚМЖ · 10-сынып · <a href="index.html">← Сайтқа оралу</a><button onclick="try{print()}catch(e){}">🖨 Басып шығару</button></div>
+<div class="bar">📄 Жұмыс парақтары · 10-сынып <a class="ghost" href="index.html">← Сайтқа оралу</a><button onclick="try{print()}catch(e){}">🖨 Басып шығару</button></div>
 
-<!-- ЖП №1 -->
+<section class="page cover">
+  <p style="font:800 13px Montserrat;letter-spacing:.2em;color:#f2c14e">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</p>
+  <h1>Дәстүрлі қазақ қоғамының<br>әлеуметтік жіктелуі</h1>
+  <p>Жұмыс парақтары, постер шаблондары, бағалау журналы және жауап кілті</p>
+  <div class="chips"><span>🌳 ЖП №1 · Үй тапсырмасы</span><span>🎬 ЖП №2 · Белсенді көру</span><span>🖼 ЖП №3 · Постер</span><span>⚡ ЖП №4 · Бекіту</span><span>📊 Бағалау журналы</span></div>
+  <table><tr><th>Тапсырма</th><th>Не бағаланады</th><th>Балл</th></tr><tbody id="scaleRows"></tbody><tr><td colspan="2"><b>Барлығы — сабақтағы формативті баға</b></td><td><b>10</b></td></tr></table>
+  <p class="small" style="color:#e9d6b0;margin-top:14px">Әр оқушы бес тапсырманың бәрін қағазда орындайды, сондықтан тақтаға шықпаған оқушы да 10 балл жинай алады. Тақтадағы жауап — балды қағазсыз алудың қосымша мүмкіндігі.</p>
+</section>
+
 <section class="page">
-  <div class="hd"><h1>Үш жүздің аумағы</h1><span class="no">Жұмыс парағы №1 · Үй тапсырмасы және картамен жұмыс</span></div>
-  <div class="who"><span>Аты-жөні:</span><span>Сыныбы: 10</span><span>Тобы:</span><span>Күні:</span></div>
-  <div class="task"><b>1-тапсырма.</b> Картадағы үш жүздің аумағын түрлі түспен бояңдар: Ұлы жүз — қызыл, Орта жүз — сары, Кіші жүз — көк. Өзендер мен көлдерді белгілеңдер.</div>
-  <svg id="wsMap" viewBox="0 0 1000 600" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdff"></svg>
-  <div class="task"><b>2-тапсырма. Шежірелік әдіс.</b> Шежіре бойынша жүздердің түпкі аталарын жазыңдар: Ұлы жүз — ____________, Орта жүз — ____________, Кіші жүз — ____________.</div>
-  <div class="task"><b>3-тапсырма.</b> Кестені толтырыңдар.</div>
-  <table><tr><th style="width:16%">Жүз</th><th>Мекендеген аумағы</th><th style="width:28%">Негізгі рулары</th><th style="width:15%">Атақты биі</th></tr>
-    <tr><td><b>Ұлы жүз</b></td><td class="blank"></td><td></td><td></td></tr>
-    <tr><td><b>Орта жүз</b></td><td class="blank"></td><td></td><td></td></tr>
-    <tr><td><b>Кіші жүз</b></td><td class="blank"></td><td></td><td></td></tr></table>
-  <div class="desc"><b>Дескриптор (өзара бағалау, көрші топ тексереді):</b>
+  <div class="hd"><span class="ico">🌳</span><div><small>Жұмыс парағы №1 · Үйде орындалады</small><h1>Үш жүз: шежіре мен карта</h1></div><span class="no">Балл<b>2</b></span></div>
+  <div class="who"><span>Аты-жөні:</span><span>Сынып: 10</span><span>Тобы:</span><span>Күні:</span></div>
+  <h2><span class="n">1</span>Шежірелік әдіс: бәйтеректі толтыр<span class="p">1 балл</span></h2>
+  <div class="tree"><div style="--c:var(--uly)"><b>ҰЛЫ ЖҮЗ</b>Түпкі атасы:<i></i>Рулары (3):<i></i></div><div style="--c:var(--orta)"><b>ОРТА ЖҮЗ</b>Түпкі атасы:<i></i>Рулары (3):<i></i></div><div style="--c:var(--kishi)"><b>КІШІ ЖҮЗ</b>Түпкі атасы:<i></i>Бірлестіктері (3):<i></i></div></div>
+  <div class="root">Алаш</div>
+  <h2><span class="n">2</span>Картографиялық әдіс: үш жүздің аумағын боя<span class="p">1 балл</span></h2>
+  <div class="task">Ұлы жүз — <b style="color:var(--uly)">қызыл</b>, Орта жүз — <b style="color:var(--orta)">сары</b>, Кіші жүз — <b style="color:var(--kishi)">көк</b>. Әр жүзден бір өзенді және бір атақты биді белгіле.</div>
+  <svg id="wsMap" viewBox="0 0 1000 600" style="width:100%;height:auto;max-height:92mm;border:1.5px solid var(--line);border-radius:12px;background:#fbfdff"></svg>
+  <div class="desc"><b>Дескриптор (көрші оқушы тексереді):</b>
     <table><tr><th>Дескриптор</th><th style="width:12%">Балл</th><th style="width:12%">✓</th></tr>
-    <tr><td>Үш жүздің аумағын картада дұрыс көрсетеді</td><td>1</td><td><span class="chk"></span></td></tr>
-    <tr><td>Әр жүздің мекендеген аумағын атайды</td><td>1</td><td><span class="chk"></span></td></tr>
-    <tr><td>Әр жүзден кемінде екі ру атайды</td><td>1</td><td><span class="chk"></span></td></tr>
-    <tr><td>Үш жүздің атақты билерін атайды</td><td>1</td><td><span class="chk"></span></td></tr></table></div>
+    <tr><td>Үш жүздің түпкі аталарын және әр жүзден кемінде 3 ру немесе бірлестік атайды</td><td>1</td><td><span class="chk"></span></td></tr>
+    <tr><td>Үш жүздің аумағын картада дұрыс көрсетеді</td><td>1</td><td><span class="chk"></span></td></tr></table></div>
+  <div class="score">⭐ Менің балым (0–2): <i></i></div>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
 </section>
 
-<!-- ЖП №2 -->
+<div id="wsView"></div>
+
+<div id="wsPoster"></div>
+
 <section class="page">
-  <div class="hd"><h1>Белсенді көру парағы</h1><span class="no">Жұмыс парағы №2 · Бейнежазба</span></div>
-  <div class="who"><span>Аты-жөні:</span><span>Сыныбы: 10</span><span>Тобы:</span><span>Күні:</span></div>
-  <div class="task"><b>Нұсқау.</b> Бейнені мұқият көріңдер. Тобыңа берілген сұрақтарға жауап іздеп, негізгі деректерді қысқаша жазыңдар. Көргеннен кейін тобыңмен салыстырыңдар.</div>
-  <div id="wsView"></div>
-  <h2>«Көрдім — білдім — сұрақ қоямын»</h2>
-  <table><tr><th>👁 Бейнеден көргенім (2 дерек)</th><th>💡 Жаңа білгенім</th><th>❓ Менің сұрағым</th></tr><tr><td class="blank" style="height:90px"></td><td></td><td></td></tr></table>
-  <div class="desc"><b>Дескриптор (өзін-өзі бағалау):</b> <span class="chk"></span>тобына берілген 3 сұраққа жауап жазады — 3 балл · <span class="chk"></span>бейнеден кемінде 2 дерек келтіреді — 1 балл · <span class="chk"></span>өз сұрағын құрастырады — 1 балл</div>
+  <div class="hd"><span class="ico">🤝</span><div><small>Жұмыс парағы №3 · Өзара бағалау</small><h1>Постер қорғау: топтар бірін-бірі бағалайды</h1></div><span class="no">Балл<b>2</b></span></div>
+  <div class="who"><span>Бағалаушы топ:</span><span>Сынып: 10</span><span>Спикер:</span><span>Күні:</span></div>
+  <div class="task">Әр топ қорғау кезінде басқа екі топтың постерін критерий бойынша бағалайды. Өз тобыңның постерін бағаламайсың.</div>
+  <table><tr><th>Критерий</th><th style="width:10%">Балл</th><th style="width:15%">«Бірлік»</th><th style="width:15%">«Ынтымақ»</th><th style="width:15%">«Береке»</th></tr>
+    <tr><td>Топтың құқығы мен қоғамдағы рөлін дұрыс көрсетеді</td><td>0–1</td><td></td><td></td><td></td></tr>
+    <tr><td>Кемінде бір тарихи мысал келтіреді (тұлға, оқиға, әдет)</td><td>0–1</td><td></td><td></td><td></td></tr>
+    <tr><td>Постер көрнекі, мәтіні қысқа әрі түсінікті</td><td>0–1</td><td></td><td></td><td></td></tr>
+    <tr><td>Спикер 1,5 минутта нақты түсіндіреді, сұраққа жауап береді</td><td>0–1</td><td></td><td></td><td></td></tr>
+    <tr><td><b>Барлығы</b></td><td><b>4</b></td><td></td><td></td><td></td></tr></table>
+  <h2><span class="n">★</span>Оқушының жеке балы (мұғалім қояды)</h2>
+  <div class="scale"><div style="background:#1f7a55"><b>2 балл</b>Мазмұнға үлес қосты және қорғауға қатысты</div><div style="background:#a8781f"><b>1 балл</b>Тек мазмұнға немесе тек қорғауға қатысты</div><div style="background:#8e1d2c"><b>0 балл</b>Топ жұмысына қатыспады</div><div style="background:#5a3a12"><b>Топ балы</b>Топтың 4 балы тақтадағы жұлдызға айналады</div></div>
+  <h2><span class="n">?</span>«Екі жұлдыз, бір тілек»: бір топқа пікір</h2>
+  <div class="grid2"><div class="desc"><b>⭐ Ұнағаны:</b><div class="lines"><i></i><i></i></div></div><div class="desc"><b>💡 Тілек:</b><div class="lines"><i></i><i></i></div></div></div>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
 </section>
 
-<!-- ЖП №3 -->
 <section class="page">
-  <div class="hd"><h1>Шағын постер және «Джигсо»</h1><span class="no">Жұмыс парағы №3 · Топтық жұмыс</span></div>
-  <div class="who"><span>Топ мүшелері:</span><span>Сыныбы: 10</span><span>Тобы:</span><span>Күні:</span></div>
-  <div class="task"><b>Тапсырма.</b> Бейнеден және оқулықтан алған деректер бойынша тобыңның тақырыбына шағын постер салыңдар, сосын басқа топтарға түсіндіріңдер. <span class="small">«Бірлік» тобы — «Ақсүйектер»; «Ынтымақ» тобы — «Билер, батырлар, ақсақалдар»; «Береке» тобы — «Байлар, қара халық, еріксіз адамдар».</span></div>
-  <p><b>Рөлдер:</b> 🎨 суретші · ✍️ хатшы · 🎤 спикер · ⏱ уақыт сақшысы</p>
-  <div style="border:3px solid var(--red);border-radius:16px;height:118mm;position:relative;background:repeating-linear-gradient(45deg,#fff,#fff 18px,#fffaf0 18px,#fffaf0 36px)"><span style="position:absolute;left:12px;top:8px;font:700 15px 'PT Serif',serif;color:var(--red)">Постер: ________________________________</span></div>
-  <div class="desc"><b>Постерді бағалау (өзара бағалау, топтар бір-бірін бағалайды):</b>
-    <table><tr><th>Критерий</th><th style="width:10%">Балл</th><th style="width:14%">«Бірлік»</th><th style="width:14%">«Ынтымақ»</th><th style="width:14%">«Береке»</th></tr>
-    <tr><td>Тақырыптың негізгі ұғымдарын дұрыс көрсетеді</td><td>1</td><td></td><td></td><td></td></tr>
-    <tr><td>Әлеуметтік топтың құқығы мен рөлін сипаттайды</td><td>1</td><td></td><td></td><td></td></tr>
-    <tr><td>Кемінде бір тарихи мысал келтіреді</td><td>1</td><td></td><td></td><td></td></tr>
-    <tr><td>Постер көрнекі, қазақ ою-өрнегімен безендірілген</td><td>1</td><td></td><td></td><td></td></tr>
-    <tr><td>Спикер қысқа әрі нақты түсіндіреді</td><td>1</td><td></td><td></td><td></td></tr>
-    <tr><td><b>Барлығы</b></td><td>5</td><td></td><td></td><td></td></tr></table></div>
+  <div class="hd"><span class="ico">⚡</span><div><small>Жұмыс парағы №4 · Бекіту</small><h1>«Бәйге» тесті және «Билер соты»</h1></div><span class="no">Балл<b>4</b></span></div>
+  <div class="who"><span>Аты-жөні:</span><span>Сынып: 10</span><span>Тобы:</span><span>Күні:</span></div>
+  <h2><span class="n">1</span>Тест: дұрыс жауапты дөңгелектеп белгіле<span class="p">9–10 дұрыс — 2 б., 6–8 — 1 б.</span></h2>
+  <div id="wsQuiz" style="columns:2;column-gap:16px"></div>
+  <h2><span class="n">2</span>«Билер соты»: дауды шеш және дәлелде<span class="p">2 балл</span></h2>
+  <div class="task" id="wsCase"></div>
+  <div class="grid2"><div>Менің шешімім: <b>______</b> <span class="small">(1 балл)</span></div><div class="small">Дәлелім оқулық дерегіне сүйенеді (1 балл):</div></div>
+  <div class="lines"><i></i><i></i></div>
+  <div class="score">⭐ Тест (0–2): <i></i> &nbsp; Билер соты (0–2): <i></i></div>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
 </section>
 
-<!-- ЖП №4 -->
 <section class="page">
-  <div class="hd"><h1>Бекіту және кері байланыс</h1><span class="no">Жұмыс парағы №4 · Тест және «Киіз үй тігеміз»</span></div>
-  <div class="who"><span>Аты-жөні:</span><span>Сыныбы: 10</span><span>Тобы:</span><span>Күні:</span></div>
-  <div class="task"><b>Тест.</b> Дұрыс жауапты дөңгелектеп белгіле.</div>
-  <div id="wsQuiz"></div>
-  <h2>«Билер соты»: менің шешімім</h2><p>Тақтада шешілген даулардың бірін таңдап, өз шешіміңді дәлелде: ______________________________________________ ______________________________________________</p>
-  <h2>Кері байланыс: «Киіз үй тігеміз»</h2>
-  <div class="yurt-ref">
-    <svg viewBox="0 0 220 170"><path d="M30 150 V95 Q110 112 190 95 V150 Q110 165 30 150Z" fill="#fff" stroke="#9e2a1f" stroke-width="3"/>
+  <div class="hd"><span class="ico">🛖</span><div><small>Кері байланыс</small><h1>«Киіз үй тігеміз» және менің 10 балым</h1></div><span class="no">Жиын<b>10</b></span></div>
+  <div class="who"><span>Аты-жөні:</span><span>Сынып: 10</span><span>Тобы:</span><span>Күні:</span></div>
+  <h2><span class="n">1</span>Өз деңгейімді таңдаймын</h2>
+  <div class="grid2" style="align-items:center">
+    <svg viewBox="0 0 220 170" style="width:100%;max-height:62mm"><path d="M30 150 V95 Q110 112 190 95 V150 Q110 165 30 150Z" fill="#fff" stroke="#8e1d16" stroke-width="3"/>
       <path d="M30 150 L60 95 M60 150 L90 100 M90 150 L120 102 M120 150 L150 100 M150 150 L180 96 M60 150 L30 95 M90 150 L60 98 M120 150 L90 101 M150 150 L120 102 M180 150 L150 100" stroke="#c9952e" stroke-width="1.5"/>
-      <path d="M24 96 Q40 50 95 30 L125 30 Q180 50 196 96" fill="#fff" stroke="#9e2a1f" stroke-width="3"/>
+      <path d="M24 96 Q40 50 95 30 L125 30 Q180 50 196 96" fill="#fff" stroke="#8e1d16" stroke-width="3"/>
       <path d="M40 92 L100 32 M70 96 L104 32 M110 98 L110 32 M150 96 L116 32 M180 92 L120 32" stroke="#c9952e" stroke-width="1.5"/>
-      <ellipse cx="110" cy="29" rx="18" ry="6" fill="#f2c14e" stroke="#9e2a1f" stroke-width="2"/>
-      <text x="138" y="22" font-size="11" fill="#9e2a1f" font-weight="700">шаңырақ</text><text x="150" y="70" font-size="11" fill="#9e2a1f" font-weight="700">уық</text><text x="80" y="140" font-size="11" fill="#9e2a1f" font-weight="700">кереге</text></svg>
-    <div><p><span class="chk"></span><b>Кереге</b> — тақырыпты білдім: топтарды атай аламын.</p><p><span class="chk"></span><b>Уық</b> — түсіндім: әр топтың құқығы мен рөлін айта аламын.</p><p><span class="chk"></span><b>Шаңырақ</b> — басқаға түсіндіріп, өз ойымды дәлелдей аламын.</p>
-      <p>Бір сөйлеммен ойым:</p><div class="lines"><i></i><i></i></div></div>
+      <ellipse cx="110" cy="29" rx="18" ry="6" fill="#f2c14e" stroke="#8e1d16" stroke-width="2"/>
+      <text x="138" y="22" font-size="11" fill="#8e1d16" font-weight="700">шаңырақ</text><text x="150" y="70" font-size="11" fill="#8e1d16" font-weight="700">уық</text><text x="80" y="140" font-size="11" fill="#8e1d16" font-weight="700">кереге</text></svg>
+    <div><p><span class="chk"></span><b>Кереге</b> — әлеуметтік топтарды атай аламын.</p><p><span class="chk"></span><b>Уық</b> — әр топтың құқығы мен рөлін түсіндіре аламын.</p><p><span class="chk"></span><b>Шаңырақ</b> — басқаға түсіндіріп, тарихи мысалмен дәлелдей аламын.</p></div>
   </div>
-  <div class="task"><b>Үйге:</b> тақырыпты оқу және өз деңгейіңді таңда.<br><b>А:</b> Қазақ хандығы дәуіріндегі әлеуметтік сатының суретін салып, әр сатыға топтың атын жаз. <b>В:</b> сұлтан мен бидің құқығын салыстыратын кесте құр. <b>С:</b> «Дәстүрлі қазақ қоғамында халық ішінен шыққан адам жоғары көтеріле алды ма?» деген сұраққа бір тарихи тұлғаның (Қазыбек би, Төле би, Райымбек батыр т.б.) мысалымен 5–7 сөйлем жаз.</div>
+  <h2><span class="n">2</span>Менің бүгінгі балдарым</h2>
+  <table><tr><th>ЖП №1<br><small>Үй тапс.</small></th><th>ЖП №2<br><small>Бейне</small></th><th>ЖП №3<br><small>Постер</small></th><th>ЖП №4<br><small>Билер соты</small></th><th>ЖП №4<br><small>Тест</small></th><th style="background:#f2c14e">Барлығы<br><small>10 балдан</small></th></tr>
+    <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  <h2><span class="n">3</span>Күрделі сұрақ</h2>
+  <div class="task">Қазақ хандығы дәуірінде халық ішінен шыққан адам әлеуметтік сатыда жоғары көтеріле алды ма? Бір сөйлеммен жауап бер.</div>
+  <div class="lines"><i></i><i></i></div>
+  <h2><span class="n">🏠</span>Үй тапсырмасы: деңгейіңді таңда</h2>
+  <table><tr><th style="width:12%">Деңгей</th><th>Тапсырма</th></tr>
+    <tr><td><b>А</b></td><td>Қазақ хандығы дәуіріндегі әлеуметтік сатының суретін салып, әр сатыға топтың атын жаз.</td></tr>
+    <tr><td><b>В</b></td><td>Сұлтан мен бидің құқығын салыстыратын кесте құр (кемінде 4 белгі).</td></tr>
+    <tr><td><b>С</b></td><td>«Халық ішінен шыққан адам жоғары көтеріле алды ма?» деген сұраққа бір тарихи тұлғаның (Төле би, Қазыбек би, Әйтеке би, Райымбек батыр) мысалымен 5–7 сөйлем жаз.</td></tr></table>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
 </section>
 
-<!-- ЖАУАП КІЛТІ -->
 <section class="page">
-  <div class="hd"><h1>Жауап кілті</h1><span class="no">Мұғалімге</span></div>
-  <h2>Жұмыс парағы №1</h2>
+  <div class="hd"><span class="ico">📊</span><div><small>Мұғалімге</small><h1>Бағалау журналы · 10 балдық жүйе</h1></div><span class="no">Сынып<b>10</b></span></div>
+  <p class="small">Сайттағы «📊 Бағалау» журналы осы кестені тақтада толтырады. Қағаз нұсқасы — интернет болмаған жағдайға.</p>
+  <table class="jr" id="jr"></table>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
+</section>
+
+<section class="page">
+  <div class="hd"><span class="ico">🔑</span><div><small>Мұғалімге</small><h1>Жауап кілті</h1></div><span class="no">Кілт</span></div>
+  <h2>ЖП №1 · Шежіре мен карта</h2>
+  <p>Ұлы жүз — Ақарыс, Орта жүз — Бекарыс, Кіші жүз — Жанарыс.</p>
   <table class="key" id="keyZhuz"><tr><th>Жүз</th><th>Аумағы</th><th>Рулары</th><th>Биі</th></tr></table>
-  <h2>Жұмыс парағы №2</h2>
-  <p>Шыңы — хан. Ақсүйектер — сұлтандар (төрелер), қожалар. Халық — билер, батырлар, байлар, ақсақалдар, қара халық. Еріксіз адамдар — құлдар мен күңдер. Төлеңгіттер — рудан тыс, хан мен сұлтанға тәуелді қызметшілер. Би мен батыр беделі тегіне емес, ақылы мен ерлігіне байланысты болды.</p>
-  <table class="key" id="keyTiers"><tr><th>Топ</th><th>Құқығы мен рөлі</th></tr></table>
-  <h2>Жұмыс парағы №1 · Шежіре</h2><p>Ұлы жүз — Ақарыс, Орта жүз — Бекарыс, Кіші жүз — Жанарыс.</p>
-  <h2>«Билер соты»</h2><p id="keyCourt"></p>
-  <h2>Жұмыс парағы №4 · Тест</h2>
-  <p id="keyQuiz"></p>
+  <h2>ЖП №4 · Тест</h2><p id="keyQuiz"></p>
+  <h2>ЖП №4 · Билер соты</h2><p id="keyCourt"></p>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
 </section>
-
-<!-- ҚМЖ -->
 <section class="page">
-  <div class="hd"><h1>Қысқа мерзімді жоспар (ҚМЖ)</h1><span class="no">45 минут · 10-сынып</span></div>
-  <table class="kmj"><tr><td>Пән</td><td>Қазақстан тарихы</td></tr><tr><td>Сынып</td><td>10-сынып</td></tr>
-    <tr><td>Тақырып</td><td>Дәстүрлі қазақ қоғамының әлеуметтік жіктелуінің ерекшеліктері</td></tr>
-    <tr><td>Оқу мақсаты</td><td>Дәстүрлі қазақ қоғамының әлеуметтік құрылымын сипаттау және оның ерекшеліктерін түсіндіру</td></tr>
-    <tr><td>Сабақ мақсаты</td><td><b>Барлығы:</b> қоғамдағы әлеуметтік топтарды атайды. <b>Көбі:</b> әр топтың құқығы мен рөлін түсіндіреді. <b>Кейбірі:</b> әлеуметтік сатыда жоғары көтерілу мүмкіндігін дәлелдеп бағалайды.</td></tr>
-    <tr><td>Бағалау критерийі</td><td>Ақсүйектер мен халықтың әлеуметтік топтарын ажыратады, олардың құқықтары мен қоғамдағы рөлін сипаттайды</td></tr>
-    <tr><td>Ойлау дағдылары</td><td>Білу, түсіну, қолдану, талдау, бағалау</td></tr><tr><td>Тарихи әдістер</td><td>Шежірелік (генеалогиялық), картографиялық, салыстырмалы-тарихи әдістер; тарихи эмпатия және рөлдік ойындар («Билер соты», «Құрылтай», «Мен кіммін?»); «Белсенді көру», «Джигсо», постер қорғау, «Бәйге»</td></tr><tr><td>Құндылықтар</td><td>Бірлік пен ынтымақ, тарихи сана, өзара құрмет</td></tr>
-    <tr><td>Ресурстар</td><td>Оқулық, интерактивті сайт (шежіре бәйтерегі, 3D тарихи карта, бейнежазба, кейіпкерлер, «Билер соты», 3D киіз үй), жұмыс парақтары №1–4, интерактивті тақта, A3 қағаз, түрлі түсті қаламдар</td></tr></table>
-  <table class="kmj" id="kmjRows"><tr><th>Кезең, уақыты</th><th>Педагогтің әрекеті</th><th>Оқушының әрекеті</th><th>Бағалау</th><th>Ресурс</th></tr></table>
+  <div class="hd"><span class="ico">🔑</span><div><small>Мұғалімге</small><h1>Жауап кілті: әлеуметтік топтар</h1></div><span class="no">ЖП №2, №3</span></div>
+  <table class="key" id="keyTiers"><tr><th style="width:18%">Топ</th><th>Құқығы мен рөлі</th></tr></table>
+  <span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>
 </section>
 
 <script src="map-data.js"></script>
@@ -151,25 +182,45 @@ td.blank{height:46px}
 <script>
 {
 const M = window.MAPD, $ = s => document.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-if (M) $("#wsMap").innerHTML = `<defs><clipPath id="k"><path d="${M.kz}"/></clipPath></defs>${M.neighbors.map(d => `<path d="${d}" fill="#f3f3f3" stroke="#bbb"/>`).join("")}<path d="${M.kz}" fill="#fff" stroke="#2a160c" stroke-width="3"/>
-  <g clip-path="url(#k)">${Object.values(M.zhuz).map(d => `<path d="${d}" fill="none" stroke="#9e2a1f" stroke-width="2" stroke-dasharray="8 6"/>`).join("")}</g>
-  ${M.lakes.map(d => `<path d="${d}" fill="#e3f2fb" stroke="#5a8fb5"/>`).join("")}${Object.values(M.rivers).map(d => `<path d="${d}" fill="none" stroke="#5a8fb5" stroke-width="1.6"/>`).join("")}
-  ${M.cities.map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#2a160c"/><text x="${x + 7}" y="${y + 4}" font-size="13" fill="#2a160c">${n}</text>`).join("")}`;
+const GC = { uly: "var(--uly)", orta: "var(--orta)", kishi: "var(--kishi)" }, GN = Object.fromEntries(DATA.groups.map(g => [g.id, g.name]));
+const corner = `<span class="corner">ҚАЗАҚСТАН ТАРИХЫ · 10-СЫНЫП</span>`;
+$("#scaleRows").innerHTML = DATA.marks.map(m => `<tr><td>${esc(m[1])}</td><td>${esc(m[3])}</td><td>${m[2]}</td></tr>`).join("");
+if (M) $("#wsMap").innerHTML = `<defs><clipPath id="k"><path d="${M.kz}"/></clipPath></defs>${M.neighbors.map(d => `<path d="${d}" fill="#f1ece2" stroke="#c9b48a"/>`).join("")}<path d="${M.kz}" fill="#fff" stroke="#2a160c" stroke-width="3"/>
+  <g clip-path="url(#k)">${Object.values(M.zhuz).map(d => `<path d="${d}" fill="none" stroke="#8e1d16" stroke-width="2" stroke-dasharray="8 6"/>`).join("")}</g>
+  ${M.lakes.map(d => `<path d="${d}" fill="#e3f2fb" stroke="#5a8fb5"/>`).join("")}${Object.values(M.rivers).map(d => `<path d="${d}" fill="none" stroke="#5a8fb5" stroke-width="1.8"/>`).join("")}
+  ${M.cities.map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#2a160c"/><text x="${x + 7}" y="${y + 4}" font-size="14" fill="#2a160c">${n}</text>`).join("")}`;
+$("#wsView").innerHTML = DATA.viewTasks.map(([g, h, qs]) => `<section class="page">
+  <div class="hd"><span class="ico">🎬</span><div><small>Жұмыс парағы №2 · Белсенді көру</small><h1>${esc(h.split("·")[1].trim())}</h1></div><span class="no">Балл<b>2</b></span></div>
+  <div class="who"><span>Аты-жөні:</span><span>Сынып: 10</span><span><span class="gtag" style="--c:${GC[g]}">«${GN[g]}» тобы</span></span><span>Күні:</span></div>
+  <div class="task"><b>Нұсқау.</b> Бейнені мұқият көр. Тек өз тобыңның сұрақтарына жауап іздеп, қысқаша жаз. Көргеннен кейін тобыңмен салыстыр.</div>
+  ${qs.map((q, i) => `<h2><span class="n">${i + 1}</span>${esc(q)}</h2><div class="lines"><i></i><i></i><i></i></div>`).join("")}
+  <h2><span class="n">+</span>«Көрдім — білдім — сұрақ қоямын»</h2>
+  <table><tr><th>👁 Бейнеден көргенім (2 дерек)</th><th>💡 Жаңа білгенім</th><th>❓ Менің сұрағым</th></tr><tr><td class="blank" style="height:92px"></td><td></td><td></td></tr></table>
+  <div class="desc"><b>Дескриптор (өзін-өзі бағалау):</b><table><tr><th>Дескриптор</th><th style="width:12%">Балл</th><th style="width:12%">✓</th></tr>
+    <tr><td>Тобына берілген 3 сұраққа дұрыс жауап жазады</td><td>1</td><td><span class="chk"></span></td></tr>
+    <tr><td>Бейнеден кемінде 2 дерек келтіреді</td><td>1</td><td><span class="chk"></span></td></tr></table></div>
+  <div class="score">⭐ Менің балым (0–2): <i></i></div>${corner}</section>`).join("");
+const PT = { uly: ["Хан", "Сұлтандар (төрелер)", "Қожалар"], orta: ["Билер", "Батырлар", "Ақсақалдар"], kishi: ["Байлар", "Қара халық", "Құлдар мен төлеңгіттер"] };
+$("#wsPoster").innerHTML = DATA.viewTasks.map(([g, h]) => `<section class="page">
+  <div class="hd"><span class="ico">🖼</span><div><small>Жұмыс парағы №3 · Постер шаблоны (A3-ке үлкейтуге болады)</small><h1>Шағын постер: ${esc(h.split("·")[1].trim())}</h1></div><span class="no">Балл<b>2</b></span></div>
+  <div class="who"><span>Топ мүшелері:</span><span>Сынып: 10</span><span><span class="gtag" style="--c:${GC[g]}">«${GN[g]}» тобы</span></span><span>Күні:</span></div>
+  <div class="poster" style="--c:${GC[g]}">
+    <div class="t"><small>ДӘСТҮРЛІ ҚАЗАҚ ҚОҒАМЫ</small><b>${PT[g].join(" · ")}</b></div>
+    ${PT[g].map((n, i) => `<div class="pb"><h4>${i + 1}. ${esc(n)}</h4><p>Кімдер? Құқығы мен рөлі қандай?</p></div>`).join("")}
+    <div class="pb"><h4>⚖️ Салыстыр</h4><p>Бұл топтар бір-бірінен немен ерекшеленеді?</p></div>
+    <div class="pb big"><h4>🎨 Сурет / белгі</h4><p>Топтың белгісін сал: ақ киіз, найза, тоқпақ, мал т.б.</p></div>
+    <div class="pb"><h4>📜 Тарихи мысал</h4><p>Тұлға, әдет немесе оқиға</p></div>
+    <div class="pb"><h4>💬 Бір сөйлеммен қорытынды</h4><p>Қоғамдағы басты рөлі</p></div>
+  </div>
+  <div class="roles"><span>🎨 Суретші:</span><span>✍️ Хатшы:</span><span>🎤 Спикер:</span><span>⏱ Уақыт сақшысы:</span></div>${corner}</section>`).join("");
 $("#wsQuiz").innerHTML = DATA.quiz.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q[0])}</b><div class="o">${q[1].map((o, j) => `<span>${"ABCD"[j]}) ${esc(o)}</span>`).join("")}</div></div>`).join("");
-$("#wsView").innerHTML = DATA.viewTasks.map(([g, h, qs]) => `<h2>${esc(h)}</h2>${qs.map((q, i) => `<p style="margin:4px 0"><b>${i + 1}. ${esc(q)}</b></p><div class="lines"><i></i></div>`).join("")}`).join("");
-$("#keyCourt").textContent = DATA.court.map((c, i) => `${i + 1} — ${c.o[c.a]}`).join("; ");
+const cs = DATA.court[6];
+$("#wsCase").innerHTML = `<b>⚖️ Дау.</b> ${esc(cs.q)}<div style="margin-top:4px">${cs.o.map((o, k) => `<b>${"АӘБ"[k]})</b> ${esc(o)}`).join(" &nbsp; ")}</div><div class="small" style="margin-top:4px">Шешіміңді «Неге?» деген сұраққа жауап беріп дәлелде.</div>`;
+$("#jr").innerHTML = `<tr><th>№</th><th style="text-align:left">Аты-жөні</th><th>Тобы</th>${DATA.marks.map(m => `<th>${esc(m[1])}<small>0–${m[2]}</small></th>`).join("")}<th style="background:#f2c14e">Балл<small>/10</small></th></tr>` + Array.from({ length: 30 }, (_, i) => `<tr><td>${i + 1}</td><td></td><td></td>${DATA.marks.map(() => "<td></td>").join("")}<td></td></tr>`).join("");
+$("#keyCourt").textContent = DATA.court.map((c, i) => `${i + 1} — ${c.o[c.a]}`).join("; ") + `. ЖП №4-тегі дау: ${"АӘБ"[cs.a]}) ${cs.o[cs.a]}.`;
 $("#keyQuiz").textContent = DATA.quiz.map((q, i) => `${i + 1} — ${"ABCD"[q[2]]}`).join("; ");
 $("#keyZhuz").insertAdjacentHTML("beforeend", Object.values(DATA.zhuz).map(z => `<tr><td><b>${esc(z.n)}</b></td><td>${esc(z.t)}</td><td>${esc(z.r)}</td><td>${esc(z.b)}</td></tr>`).join(""));
-$("#keyTiers").insertAdjacentHTML("beforeend", DATA.tiers.flatMap(t => t.p.filter(p => p[0] !== "Төлеңгіттер").map(p => `<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td></tr>`)).join(""));
-const K = [
-  ["Ұйымдастыру, «Бір шаңырақ»", "card", "Сәлемдеседі, оқушыларды «Бірлік», «Ынтымақ», «Береке» топтарына кездейсоқ бөледі. Мақал карточкаларын аштырады, сабақ мақсаты мен бағалау критерийін таныстырады.", "Кездейсоқ тобын біліп, мақалдың мағынасын түсіндіреді.", "Ауызша мадақтау", "Сайт: топқа бөлу"],
-  ["Үй тапсырмасы: шежіре мен карта", "hw", "Шаңырақ дөңгелегімен оқушыны тақтаға кездейсоқ шақырады. Шежірелік және картографиялық әдіспен сұрақ қояды, 3D тарихи картада үш жүзді аралатады.", "Тақтада сұраққа жауап береді, шежіре мен картадан көрсетеді, ЖП №1-ді толтырады.", "Дұрыс жауапқа тобына ⭐", "Сайт: шежіре, 3D карта, ЖП №1"],
-  ["Белсенді көру", "video", "Бейнежазбаны көрсетеді, әр топқа көру тапсырмасын береді.", "Бейнені көріп, тобының сұрақтарына жауап жазады (ЖП №2).", "Өзін-өзі бағалау", "Сайт: бейне, ЖП №2"],
-  ["Джигсо және шағын постер", "new", "Топтарға рөл бөліп, постер салуды ұйымдастырады, қорғау кезегін кездейсоқ анықтайды.", "Тақырыбын зерттеп, шағын постер салады, басқа топтарға түсіндіреді, өзара бағалайды.", "Критерий · 5 балл", "Сайт: кейіпкерлер, ЖП №3"],
-  ["Тарихи рөлдік ойын: «Билер соты»", "court", "Оқушыларды тақтаға кездейсоқ шақырып, оқулық деректері бойынша 3–4 дау шештіреді, әр шешімнің себебін сұрайды. «Құрылтай» мен «Мен кіммін?» — уақыт қалса немесе келесі сабақтың басына.", "Би рөлінде дауды шешеді, шешімін оқулықтағы дерекпен дәлелдейді.", "Дұрыс шешімге тобына ⭐", "Сайт: рөлдік ойындар"],
-  ["Бекіту: «Бәйге»", "quiz", "10 сұрақтық тестті «Бәйге» түрінде өткізеді: әр сұраққа оқушыны кездейсоқ шақырады, дұрыс жауапта тобының тұлпары алға шабады.", "Тақтада тест сұрағына жауап береді.", "Автоматты тексеріс", "Сайт, ЖП №4"],
-  ["Кері байланыс, үй тапсырмасы", "reflect", "«Киіз үй тігеміз» рефлексиясын ұйымдастырады, күрделі сұрақты қояды, топ ұпайларын қорытып бағалайды, А, В, С деңгейлі үй тапсырмасын береді.", "Деңгейін таңдап, ортақ киіз үйді тігеді, бір сөйлеммен ойын жазады.", "Өзін-өзі бағалау", "Сайт: 3D киіз үй, ЖП №4"]];
-$("#kmjRows").insertAdjacentHTML("beforeend", K.map(([n, id, t, s, a, r]) => { const st = DATA.stages.find(x => x.id === id); return `<tr><td>${esc(n)}<br><span class="small">${st.t[0]}–${st.t[1]} мин</span></td><td>${esc(t)}</td><td>${esc(s)}</td><td>${esc(a)}</td><td>${esc(r)}</td></tr>`; }).join(""));
+$("#keyTiers").insertAdjacentHTML("beforeend", DATA.tiers.flatMap(t => t.p.map(p => `<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td></tr>`)).join(""));
 }
 </script>
 </body>
