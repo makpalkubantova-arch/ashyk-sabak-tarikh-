@@ -496,6 +496,34 @@ $("#marksCsv").onclick = () => { const rows = [["Аты-жөні", "Тобы", .
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#marks").hidden = true; });
 drawMarks();
 
+/* 6б. Нәтиже: «Алтын асық» — кері байланыстан бұрын оқушылар баллы мен топтардың туы */
+(() => { const box = $("#ratingBox"); if (!box) return; let all = false, shown = false;
+  const ASYQ = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="aqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#a8781f"/></linearGradient>
+    <symbol id="aq" viewBox="0 0 24 18"><path d="M3.5 9C3.5 3.6 8 2.6 10 5.2Q12 7 14 5.2C16 2.6 20.5 3.6 20.5 9S16 15.4 14 12.8Q12 11 10 12.8C8 15.4 3.5 14.4 3.5 9Z"/><ellipse cx="12" cy="9" rx="1.8" ry="1.3" class="h"/></symbol></defs></svg>`;
+  const medal = t => t >= 9 ? ["gold", "Алтын асық"] : t >= 7 ? ["silver", "Күміс асық"] : t >= 5 ? ["bronze", "Қола асық"] : ["", ""];
+  function draw() { const L = roster(), rows = L.map(n => ({ n, t: tot(n), g: groupOf(n) })).sort((a, b) => b.t - a.t || a.n.localeCompare(b.n, "kk")),
+      rk = t => 1 + rows.filter(r => r.t > t).length, list = all ? rows : rows.slice(0, 10), maxS = Math.max(1, ...G.map(g => score[g.id]));
+    const avg = id => { const ns = GRP ? GRP[id] : []; return ns.length ? ns.reduce((s, n) => s + tot(n), 0) / ns.length : 0; }, grank = id => 1 + G.filter(x => score[x.id] > score[id]).length;
+    const flags = G.map(g => { const h = score[g.id] / maxS, r = grank(g.id);
+      return `<div class="rt-pole${r === 1 && score[g.id] ? " top" : ""}" style="--c:${g.color};--h:${shown ? h : 0}"><div class="rt-mast"><div class="rt-flag"><b>${g.name}</b><span>⭐ ${score[g.id]}</span><em>орташа ${avg(g.id).toFixed(1)}/10</em></div></div><div class="rt-base">${r}-орын</div></div>`; }).join("");
+    box.innerHTML = `${ASYQ}<div class="rt">
+      <div class="rt-left"><h3>🚩 Топтардың туы</h3><p class="muted">Ту топтың жинаған жұлдызына қарай көтеріледі</p><div class="rt-poles">${flags}</div></div>
+      <div class="rt-right"><div class="rt-head"><h3>Алтын асық: жеке нәтиже <small>(10 балл = 10 асық)</small></h3>
+        <div class="rt-btns"><button class="btn gold" id="rtShow">🥁 ${shown ? "Қайта жариялау" : "Нәтижені жариялау"}</button><button class="btn glass" id="rtAll">${all ? "Үздік 10" : "Барлығы (" + rows.length + ")"}</button></div></div>
+        ${rows.length ? `<ol class="rt-list${shown ? " on" : ""}">${list.map((r, i) => { const k = rk(r.t), m = medal(r.t);
+          return `<li class="rt-row r${Math.min(k, 4)} ${m[0]}" style="--d:${(list.length - i) * 110}ms;--c:${r.g ? GC[r.g] : "#9a3a1e"}"><span class="rt-rk">${k <= 3 && r.t ? ["🥇", "🥈", "🥉"][k - 1] : k}</span>
+            <span class="rt-nm"><b>${esc(r.n)}</b><small>${r.g ? GN[r.g] : ""}${m[1] ? " · " + m[1] : ""}</small></span>
+            <span class="rt-aq">${Array.from({ length: 10 }, (_, j) => `<svg class="${j < r.t ? "on" : ""}" style="--j:${j}"><use href="#aq"/></svg>`).join("")}</span><b class="rt-t">${r.t}</b></li>`; }).join("")}</ol>`
+          : `<p class="rt-empty">Сынып тізімін енгізіп, топтарға бөліңіз — баллдар «📊 Бағалау» журналынан алынады.</p>`}
+        <p class="muted small">Баллды түзету: «📊 Бағалау» журналы. Әр топтың орташа баллы туда жазылған.</p></div></div>`; }
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "rtAll") { all = !all; draw(); }
+    if (b.id === "rtShow") { shown = false; draw(); requestAnimationFrame(() => setTimeout(() => { shown = true; draw(); setTimeout(() => confetti(180), 1400); }, 60)); } });
+  addEventListener("hashchange", () => { if (location.hash === "#rating") draw(); });
+  const md = window.drawMarks; window.drawMarks = () => { md && md(); draw(); };
+  draw();
+})();
+
 /* барлығын тазалау */
 $("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "grp", "called", "marks", "turn"].forEach(k => store.set(k, null)); location.reload(); return; }
   $("#resetBtn").dataset.arm = 1; toast("🧹 Тағы бір рет бассаңыз, барлық нәтиже тазаланады"); setTimeout(() => delete $("#resetBtn").dataset.arm, 3000); };
