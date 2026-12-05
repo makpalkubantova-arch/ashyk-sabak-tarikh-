@@ -7,19 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#8e1d16;--red2:#b3261e;--gold:#c9952e;--gold2:#f2c14e;--ink:#2a160c;--line:#dcc6a0;--pale:#fbf4e6;--paper:#fffdf8;--uly:#c0392b;--orta:#c9952e;--kishi:#1f8a96}
+:root{--red:#9e0f1b;--red2:#c8172a;--gold:#d9a300;--gold2:#f2b705;--ink:#2a160c;--line:#dcc6a0;--pale:#fbf4e6;--paper:#fffdf8;--uly:#1d4fa3;--orta:#c9952e;--kishi:#1f8a96}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#5a1a0c url("media/yurt-ichi.jpg") center/cover fixed;font:13.5px/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(42,10,5,.95);color:#f2c14e;font:700 14px Montserrat;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.bar a,.bar button{font:800 13px Montserrat;padding:8px 14px;border-radius:12px;border:1px solid #f2c14e;background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;text-decoration:none;cursor:pointer}
+.bar a,.bar button{font:800 13px Montserrat;padding:8px 14px;border-radius:12px;border:1px solid #f2b705;background:linear-gradient(180deg,#fff3c4,#f2b705 55%,#c9952e);color:#2a1a04;text-decoration:none;cursor:pointer}
 .bar a.ghost{background:transparent;color:#f2c14e}
 .page{width:210mm;min-height:297mm;margin:16px auto;background:var(--paper);padding:15mm 14mm 13mm;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
-.page::before{content:"";position:absolute;inset:0 0 auto 0;height:9mm;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='34' viewBox='0 0 48 34'%3E%3Crect width='48' height='34' fill='%238e1d16'/%3E%3Cpath d='M24 27c-5-1-9-5-9-10 0-4 3-7 6-7 2 0 4 2 4 4 0 1-1 2-2 2M24 27c5-1 9-5 9-10 0-4-3-7-6-7-2 0-4 2-4 4 0 1 1 2 2 2M24 27v5M0 32h48' fill='none' stroke='%23f2c14e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/auto 100%}
+.page::before{content:"";position:absolute;inset:0 0 auto 0;height:9mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='34' viewBox='0 0 48 34'%3E%3Crect width='48' height='34' fill='%238e1d16'/%3E%3Cpath d='M24 27c-5-1-9-5-9-10 0-4 3-7 6-7 2 0 4 2 4 4 0 1-1 2-2 2M24 27c5-1 9-5 9-10 0-4-3-7-6-7-2 0-4 2-4 4 0 1 1 2 2 2M24 27v5M0 32h48' fill='none' stroke='%23f2c14e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/auto 100%}
 .page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4mm;background:linear-gradient(90deg,var(--red),var(--gold) 50%,var(--red))}
 .corner{position:absolute;right:12mm;bottom:8mm;font:700 10px Montserrat;color:#a08860;letter-spacing:.08em}
 .hd{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:2mm;padding-bottom:8px;border-bottom:2.5px solid var(--gold)}
-.hd .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 40% 35%,#fff3c4,#f2c14e 60%,#a8781f);box-shadow:0 0 0 3px var(--red)}
+.hd .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 40% 35%,#fff3c4,#f2b705 60%,#a8781f);box-shadow:0 0 0 3px var(--red)}
 .hd h1{font:700 22px/1.1 "PT Serif",serif;color:var(--red);margin:0}.hd small{display:block;font:700 11px Montserrat;color:#8a6a3a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .hd .no{font:800 12px Montserrat;color:#fff;background:var(--red);border-radius:12px;padding:7px 12px;text-align:center;line-height:1.2}.hd .no b{display:block;font-size:18px;color:#f2c14e}
 .who{display:grid;grid-template-columns:2.2fr 1fr 1.2fr 1fr;gap:10px;margin:9px 0 10px;font:600 12px Inter;color:#6b4e2a}
@@ -40,7 +39,7 @@ td.blank{height:44px}
 .q{margin:4px 0 6px;break-inside:avoid}.q b{font-weight:700}.q .o{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin:1px 0 0 14px;font-size:11.5px}.q{font-size:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .small{font-size:11.5px;color:#6b5a40}
-.score{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#8e1d16,#b3261e);color:#fff;font:800 13px Montserrat}
+.score{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#9e0f1b,#b3261e);color:#fff;font:800 13px Montserrat}
 .score i{margin-left:auto;width:56px;height:30px;border-radius:8px;background:#fff;display:inline-block}
 .gtag{display:inline-block;font:800 11px Montserrat;color:#fff;padding:3px 10px;border-radius:99px;background:var(--c)}
 .tree{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:6px 0}
@@ -58,42 +57,42 @@ td.blank{height:44px}
 .jr th{text-align:center;font-size:10.5px}.jr th small{display:block;font-weight:600;color:#8a6a3a}
 .key td,.key th{font-size:11.5px}
 .scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.scale div{border-radius:10px;padding:6px 8px;color:#fff;font:700 11.5px Montserrat}.scale b{display:block;font-size:16px}
-.cover{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(42,10,5,.55),rgba(42,10,5,.92)),url("media/keiipkerler.jpg") center/cover;color:#fff8e6}
+.page.cover{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(110,8,18,.6),rgba(80,4,12,.93)),url("media/keiipkerler.jpg") center/cover;color:#fff8e6}
 .cover h1{font:700 40px/1.1 "PT Serif",serif;color:#f2c14e;margin:10px 0}.cover p{font:600 15px Inter;margin:4px 0}
-.cover .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.cover .chips span{border:1px solid #f2c14e;border-radius:99px;padding:6px 14px;font:700 12.5px Montserrat;background:rgba(0,0,0,.35)}
+.cover .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.cover .chips span{border:1px solid #f2b705;border-radius:99px;padding:6px 14px;font:700 12.5px Montserrat;background:rgba(0,0,0,.35)}
 .cover table{width:86%;margin:16px auto 0;color:#fff8e6}.cover th{background:rgba(242,193,78,.9);color:#2a1a04}.cover td{border-color:rgba(242,193,78,.5);background:rgba(0,0,0,.4)}
 
 /* ===== сайттың дизайнына сай: қою бордо + алтын ===== */
 :root{--pale:#f7f3ea;--paper:#ffffff;--line:#d4b878}
-.page{background:#fff;border:0;box-shadow:0 0 0 2px #d4a73a,0 0 0 7px #3a0f08,0 0 0 8px #d4a73a,0 18px 50px rgba(0,0,0,.7)}
-.page::before{background-color:#3a0f08;filter:none}
-.page::after{background:linear-gradient(90deg,#3a0f08,#d4a73a 30%,#fff1b8 50%,#d4a73a 70%,#3a0f08)}
-.hd{background:linear-gradient(180deg,#7a2414 0%,#5a170c 45%,#3a0f08 100%);border:0;border-radius:16px;padding:10px 14px;box-shadow:inset 0 0 0 1px rgba(255,236,170,.6),inset 0 0 0 4px #3a0f08,inset 0 0 0 5px rgba(232,193,100,.55)}
-.hd h1{color:transparent;background:linear-gradient(180deg,#fff3c4,#f6d36b 40%,#d4a73a 70%,#a8781f);-webkit-background-clip:text;background-clip:text}
+.page{background:#fff;border:0;box-shadow:0 0 0 2px #d9a300,0 0 0 7px #6a0812,0 0 0 8px #d9a300,0 18px 50px rgba(0,0,0,.7)}
+.page::before{background-color:#6a0812;filter:none}
+.page::after{background:linear-gradient(90deg,#6a0812,#d9a300 30%,#fff1b8 50%,#d9a300 70%,#6a0812)}
+.hd{background:linear-gradient(180deg,#7a2414 0%,#7e0a14 45%,#6a0812 100%);border:0;border-radius:16px;padding:10px 14px;box-shadow:inset 0 0 0 1px rgba(255,236,170,.6),inset 0 0 0 4px #6a0812,inset 0 0 0 5px rgba(232,193,100,.55)}
+.hd h1{color:transparent;background:linear-gradient(180deg,#fff3c4,#f6d36b 40%,#d9a300 70%,#a8781f);-webkit-background-clip:text;background-clip:text}
 .hd small{color:#e0bf9c}
-.hd .ico{background:radial-gradient(circle at 50% 35%,#9a3a1e,#3a0f08);box-shadow:0 0 0 2px #f2c14e,0 0 14px rgba(242,193,78,.5)}
-.hd .no{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;box-shadow:0 3px 0 #7a5212}.hd .no b{color:#3a0f08}
-.who{color:#5a3a1a}.who span{border-bottom-color:#d4a73a}
-h2{color:#5a170c}h2 .n{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#3a0f08;box-shadow:0 0 0 2px #3a0f08}
-h2 .p{background:#3a0f08;color:#f2c14e;border-color:#d4a73a}
-.task{background:#faf6ee;border-left:5px solid #d4a73a}
-th{background:linear-gradient(180deg,#6e1f12,#3a0f08);color:#f6d36b;border-color:#5a170c}
-.desc{background:#fff;border:1.6px solid #d4a73a;box-shadow:inset 0 0 0 3px #faf6ee}.desc>b{color:#5a170c}
-.score{background:linear-gradient(180deg,#7a2414,#3a0f08);box-shadow:inset 0 0 0 1px rgba(255,236,170,.6);color:#f6d36b}
-.score i{box-shadow:0 0 0 2px #d4a73a}
-.root{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#3a0f08}
-.poster .t{background:linear-gradient(180deg,#7a2414,#3a0f08)}.poster .t small{color:#e0bf9c}.poster .t b{color:#f6d36b}
-.roles span{background:#faf6ee;border-color:#d4a73a}
+.hd .ico{background:radial-gradient(circle at 50% 35%,#9a3a1e,#6a0812);box-shadow:0 0 0 2px #f2b705,0 0 14px rgba(242,193,78,.5)}
+.hd .no{background:linear-gradient(180deg,#fff3c4,#f2b705 55%,#c9952e);color:#2a1a04;box-shadow:0 3px 0 #7a5212}.hd .no b{color:#3a0f08}
+.who{color:#5a3a1a}.who span{border-bottom-color:#d9a300}
+h2{color:#5a170c}h2 .n{background:linear-gradient(180deg,#fff3c4,#f2b705 55%,#c9952e);color:#3a0f08;box-shadow:0 0 0 2px #6a0812}
+h2 .p{background:#6a0812;color:#f2c14e;border-color:#d9a300}
+.task{background:#faf6ee;border-left:5px solid #d9a300}
+th{background:linear-gradient(180deg,#6e1f12,#6a0812);color:#f6d36b;border-color:#7e0a14}
+.desc{background:#fff;border:1.6px solid #d9a300;box-shadow:inset 0 0 0 3px #faf6ee}.desc>b{color:#5a170c}
+.score{background:linear-gradient(180deg,#7a2414,#6a0812);box-shadow:inset 0 0 0 1px rgba(255,236,170,.6);color:#f6d36b}
+.score i{box-shadow:0 0 0 2px #d9a300}
+.root{background:linear-gradient(180deg,#fff3c4,#f2b705 55%,#c9952e);color:#3a0f08}
+.poster .t{background:linear-gradient(180deg,#7a2414,#6a0812)}.poster .t small{color:#e0bf9c}.poster .t b{color:#f6d36b}
+.roles span{background:#faf6ee;border-color:#d9a300}
 .corner{color:#a8781f}
 .scale div{box-shadow:inset 0 0 0 1px rgba(255,236,170,.5)}
 
 /* ===== инфографика ===== */
-.ig-hero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:10px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,#3a0f08,#7a2414 60%,#3a0f08);color:#fff8e6;box-shadow:inset 0 0 0 2px #d4a73a}
+.ig-hero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:10px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,#6a0812,#7a2414 60%,#6a0812);color:#fff8e6;box-shadow:inset 0 0 0 2px #d9a300}
 .ig-hero img{width:64px;height:64px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 .ig-hero b{display:block;font:700 23px "PT Serif",serif;color:#f6d36b}.ig-hero span{font:600 13px Inter;color:#ead9ad}
 .ig-cards{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:9px;margin-top:10px}
-.ig-c{border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #d4a73a;overflow:hidden;display:flex;flex-direction:column}
-.ig-c .top{position:relative;height:40mm;background:#3a0f08 center 18%/cover}
+.ig-c{border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #d9a300;overflow:hidden;display:flex;flex-direction:column}
+.ig-c .top{position:relative;height:40mm;background:#6a0812 center 18%/cover}
 .ig-c .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(42,10,5,.9))}
 .ig-c .top b{position:absolute;left:10px;bottom:6px;z-index:1;font:700 17px "PT Serif",serif;color:#f6d36b}
 .ig-c ul{list-style:none;margin:0;padding:7px 9px 4px;display:grid;gap:5px}
@@ -101,18 +100,18 @@ th{background:linear-gradient(180deg,#6e1f12,#3a0f08);color:#f6d36b;border-color
 .ig-c li i{font-style:normal}
 .ig-c .meter{margin:auto 9px 9px;font:800 9.5px Montserrat;color:#5a3a1a;text-transform:uppercase;letter-spacing:.04em}
 .ig-c .meter s{display:block;height:7px;border-radius:9px;background:#eadfc8;margin-top:3px;text-decoration:none;overflow:hidden}
-.ig-c .meter s em{display:block;height:100%;background:linear-gradient(90deg,#c9952e,#f2c14e)}
+.ig-c .meter s em{display:block;height:100%;background:linear-gradient(90deg,#c9952e,#f2b705)}
 .ig-row{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:10px}
-.ig-box{border-radius:14px;padding:9px 12px;background:#faf6ee;box-shadow:inset 0 0 0 1.5px #d4a73a}
+.ig-box{border-radius:14px;padding:9px 12px;background:#faf6ee;box-shadow:inset 0 0 0 1.5px #d9a300}
 .ig-box h4{margin:0 0 4px;font:800 12px Montserrat;color:#5a170c}
 .ig-box p{margin:2px 0;font-size:11.5px}
 .ig-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center;font-size:11.5px}.ig-vs b{display:block;font:800 11px Montserrat;color:#5a170c}.ig-vs .x{font:900 16px Montserrat;color:#c9952e}
-.ig-key{margin-top:10px;padding:9px 14px;border-radius:14px;background:linear-gradient(180deg,#fff3c4,#f2c14e 60%,#c9952e);color:#2a1a04;font:700 14px "PT Serif",serif;text-align:center;box-shadow:0 3px 0 #7a5212}
-.pyr2{margin-top:12px;padding:12px 14px 14px;border-radius:18px;background:linear-gradient(180deg,#3a0f08,#5a170c);box-shadow:inset 0 0 0 2px #d4a73a}
+.ig-key{margin-top:10px;padding:9px 14px;border-radius:14px;background:linear-gradient(180deg,#fff3c4,#f2b705 60%,#c9952e);color:#2a1a04;font:700 14px "PT Serif",serif;text-align:center;box-shadow:0 3px 0 #7a5212}
+.pyr2{margin-top:12px;padding:12px 14px 14px;border-radius:18px;background:linear-gradient(180deg,#6a0812,#7e0a14);box-shadow:inset 0 0 0 2px #d9a300}
 .pyr2 h4{margin:0 0 8px;font:700 16px "PT Serif",serif;color:#f6d36b;text-align:center}
 .pyr2 .lv{margin:0 auto 4px;padding:4px 10px;border-radius:10px;text-align:center;font:800 12px Montserrat;color:#ead9ad;background:rgba(255,255,255,.08);border:1px solid rgba(232,193,100,.35)}
 .pyr2 .lv small{display:block;font:600 10px Inter;color:#c9a97a}
-.pyr2 .lv.on{background:linear-gradient(180deg,#fff3c4,#f2c14e 55%,#c9952e);color:#2a1a04;border-color:#fff1b8;box-shadow:0 0 16px rgba(242,193,78,.6)}.pyr2 .lv.on small{color:#5a3a12}
+.pyr2 .lv.on{background:linear-gradient(180deg,#fff3c4,#f2b705 55%,#c9952e);color:#2a1a04;border-color:#fff1b8;box-shadow:0 0 16px rgba(242,193,78,.6)}.pyr2 .lv.on small{color:#5a3a12}
 @media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;page-break-after:always}@page{size:A4;margin:0}}
 </style>
 </head>
@@ -195,7 +194,7 @@ th{background:linear-gradient(180deg,#6e1f12,#3a0f08);color:#f6d36b;border-color
     <div><p><span class="chk"></span><b>Кереге</b> — әлеуметтік топтарды атай аламын.</p><p><span class="chk"></span><b>Уық</b> — әр топтың құқығы мен рөлін түсіндіре аламын.</p><p><span class="chk"></span><b>Шаңырақ</b> — басқаға түсіндіріп, тарихи мысалмен дәлелдей аламын.</p></div>
   </div>
   <h2><span class="n">2</span>Менің бүгінгі балдарым</h2>
-  <table><tr><th>ЖП №1<br><small>Үй тапс.</small></th><th>ЖП №2<br><small>Бейне</small></th><th>ЖП №3<br><small>Постер</small></th><th>ЖП №4<br><small>Билер соты</small></th><th>ЖП №4<br><small>Тест</small></th><th style="background:#f2c14e">Барлығы<br><small>10 балдан</small></th></tr>
+  <table><tr><th>ЖП №1<br><small>Үй тапс.</small></th><th>ЖП №2<br><small>Бейне</small></th><th>ЖП №3<br><small>Постер</small></th><th>ЖП №4<br><small>Билер соты</small></th><th>ЖП №4<br><small>Тест</small></th><th style="background:#f2b705">Барлығы<br><small>10 балдан</small></th></tr>
     <tr><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr></table>
   <h2><span class="n">3</span>Күрделі сұрақ</h2>
   <div class="task">Қазақ хандығы дәуірінде халық ішінен шыққан адам әлеуметтік сатыда жоғары көтеріле алды ма? Бір сөйлеммен жауап бер.</div>
@@ -257,25 +256,25 @@ $("#wsView").innerHTML = DATA.viewTasks.map(([g, h, qs]) => `<section class="pag
 /* инфографика: әр топқа постерге арналған дереккөз */
 const LV = [["Хан", "иерархияның шыңы", ["uly"]], ["Сұлтандар · Қожалар", "ақсүйектер — тегі бойынша", ["uly"]], ["Билер · Батырлар · Ақсақалдар · Байлар", "халық: рулық шонжарлар — беделі бойынша", ["orta", "kishi"]], ["Қара халық", "еркін көшпелілер, ру қорғайды", ["kishi"]], ["Төлеңгіттер · Құлдар мен күңдер", "ру қорғауынан тыс: тәуелді және еріксіз", ["kishi"]]];
 const IG = {
- uly: { ico: "1f451", t: "Ақсүйектер", s: "Орны тегімен анықталды: «ақ сүйек» — туғаннан", key: "Ақсүйектің мәртебесі туғаннан берілді — оны байлықпен де, ерлікпен де алу мүмкін емес еді.", cards: [
+ uly: { ico: "1f451", t: "Ақсүйектер", s: "Орны тегімен анықталды: «ақ сүйек» — туғаннан", key: "Ақсүйектің мәртебесі туғаннан берілді — оны байлықпен де, ерлікпен де алу мүмкін емес еді.", cards:[
   ["Хан", "p-han", [["👑", "Иерархияның шыңы"], ["🗳", "Тек сұлтандар арасынан сайланды"], ["⚔️", "Соғыста жүздердің ортақ әскерін басқарды"]], 100],
   ["Сұлтандар (төрелер)", "p-tore", [["🧬", "Шыңғыс хан ұрпақтары, жүзге кірмеді"], ["🛡", "Тән жазасынан босатылды; тек хан не ағасұлтан соттай алды"], ["⬜", "Құрылтайда ақ киізге отырды; ұраны — арқар"]], 90],
   ["Қожалар", "p-qozha", [["🕌", "Пайғамбар, халифтер, ислам таратушылар ұрпағы"], ["🤲", "«Мұсылман ақсүйектері»"], ["✋", "Оларға қарсы күш қолдануға болмайтын еді"]], 75]],
-  box: ["Сұлтан мен қожа: айырмашылығы", "Сұлтан — Шыңғыс ұрпағы", "Қожа — пайғамбар мен халифтер ұрпағы, бірыңғай шежіресі болмады"],
-  q: ["Неге ақ киіз белгі болды?", "Ақ киізге көтеру — ханды сайлау рәсімі, ақ түс — ақсүйектің, тазалық пен биліктің белгісі."] },
- orta: { ico: "2696-fe0f", t: "Билер, батырлар, ақсақалдар", s: "Беделі тегіне емес — ақылы, ерлігі мен жасына байланысты", key: "Халық ішінен шыққан адам шешендігімен би, ерлігімен батыр болып, хан кеңесіне дейін көтеріле алды.", cards: [
+  box:["Сұлтан мен қожа: айырмашылығы", "Сұлтан — Шыңғыс ұрпағы", "Қожа — пайғамбар мен халифтер ұрпағы, бірыңғай шежіресі болмады"],
+  q:["Неге ақ киіз белгі болды?", "Ақ киізге көтеру — ханды сайлау рәсімі, ақ түс — ақсүйектің, тазалық пен биліктің белгісі."] },
+ orta: { ico: "2696-fe0f", t: "Билер, батырлар, ақсақалдар", s: "Беделі тегіне емес — ақылы, ерлігі мен жасына байланысты", key: "Халық ішінен шыққан адам шешендігімен би, ерлігімен батыр болып, хан кеңесіне дейін көтеріле алды.", cards:[
   ["Билер", "p-bi", [["⚖️", "Әдеттік құқықпен сот жүргізді — «билер соты»"], ["🏛", "Құрылтайға қатысты, ықпалдылары — хан кеңесінде"], ["📜", "Төле би, Қазыбек би, Әйтеке би"]], 80],
   ["Батырлар", "p-batyr", [["🗡", "Кәсіпқой әскери адамдар, жасақ басқарды"], ["💪", "Беделі — шайқастағы ерлігі, күші, ептілігі"], ["🎶", "Даңқын ақындар жырлады; Райымбек батыр"]], 70],
   ["Ақсақалдар", "p-aqsaqal", [["🕊", "Жауласқан ру арасында бітімгер, елші"], ["🧓", "Құрмет — жасы мен сіңірген еңбегі үшін"], ["🪑", "Жиында ханның сол жағында отырды"]], 65]],
-  box: ["Беделдің үш жолы", "Би — ақыл мен шешендік", "Батыр — ерлік · Ақсақал — жас пен тәжірибе"],
-  q: ["Неге хан билердің пікірімен санасты?", "Билер рулардың басшысы әрі әдеттік құқықтың білгірі болды: олардың шешімін халық мойындады."] },
- kishi: { ico: "1f40e", t: "Байлар, қара халық, тәуелді адамдар", s: "Еркін көшпелілер, байлар және ру қорғауынан тыс топтар", key: "Қатардағы көшпелінің бостандығын ру қорғады: руынан қол үзген адам қорғансыз қалды.", cards: [
+  box:["Беделдің үш жолы", "Би — ақыл мен шешендік", "Батыр — ерлік · Ақсақал — жас пен тәжірибе"],
+  q:["Неге хан билердің пікірімен санасты?", "Билер рулардың басшысы әрі әдеттік құқықтың білгірі болды: олардың шешімін халық мойындады."] },
+ kishi: { ico: "1f40e", t: "Байлар, қара халық, тәуелді адамдар", s: "Еркін көшпелілер, байлар және ру қорғауынан тыс топтар", key: "Қатардағы көшпелінің бостандығын ру қорғады: руынан қол үзген адам қорғансыз қалды.", cards:[
   ["Байлар", "p-bai", [["🐑", "Ондаған үй, жүздеген түйе, мыңдаған қой"], ["💰", "Ерекше тап емес, бірақ байлық беделді анықтады"]], 60],
   ["Қара халық", "p-sharua", [["🏕", "Еркін көшпелілер: мұра, куәгер, жиынға қатысу"], ["🤝", "Ру қорғады: кек алу, барымта құқығы"]], 45],
   ["Құлдар мен күңдер", "p-qul", [["⛓️", "Толық құқықсыз, куәгер бола алмады"], ["💸", "Шығынын қожайыны төледі"]], 5],
   ["Төлеңгіттер", "p-tolengit", [["🛡", "Құл емес: хан мен сұлтанның жасақшысы, күзетшісі"], ["🚫", "Ешбір руға, жүзге кірмеді; иесіне тәуелді"]], 25]],
-  box: ["Құл мен төлеңгіт: бірдей ме?", "Құл — құқықсыз, мүлік сияқты", "Төлеңгіт — ханға жеке қызмет еткен, құл емес"],
-  q: ["Байлық неге ақсүйек ете алмады?", "Ақсүйек мәртебесі тек туғаннан берілді; бай қанша бай болса да, халық тобында қалды."] } };
+  box:["Құл мен төлеңгіт: бірдей ме?", "Құл — құқықсыз, мүлік сияқты", "Төлеңгіт — ханға жеке қызмет еткен, құл емес"],
+  q:["Байлық неге ақсүйек ете алмады?", "Ақсүйек мәртебесі тек туғаннан берілді; бай қанша бай болса да, халық тобында қалды."] } };
 $("#wsInfo").innerHTML = Object.entries(IG).map(([g, d]) => `<section class="page">
   <div class="hd"><span class="ico"><img src="icons/${d.ico}.webp" alt="" style="width:30px;height:30px"></span><div><small>Инфографика · постерге дереккөз</small><h1>«${GN[g]}» тобы: ${esc(d.t)}</h1></div><span class="no">ЖП<b>№3</b></span></div>
   <div class="ig-hero"><img src="icons/${d.ico}.webp" alt=""><div><b>${esc(d.t)}</b><span>${esc(d.s)}</span></div></div>
@@ -285,7 +284,7 @@ $("#wsInfo").innerHTML = Object.entries(IG).map(([g, d]) => `<section class="pag
   <div class="ig-key">💡 ${esc(d.key)}</div>
   <div class="pyr2"><h4>Сенің тобың әлеуметтік сатының қай жерінде?</h4>${LV.map(([n, sm, gs], i) => `<div class="lv ${gs.includes(g) ? "on" : ""}" style="width:${34 + i * 13}%">${n}<small>${sm}</small></div>`).join("")}</div>
   <div class="task" style="margin-top:10px"><b>Постерге қалай пайдаланамыз?</b> Әр карточкадан 1–2 негізгі дерек алып, шаблондағы тиісті ұяшыққа өз сөзіңмен жаз. Шкала — топтардың құқығын салыстыруға көмектеседі.</div>${corner}</section>`).join("");
-const PT = { uly: ["Хан", "Сұлтандар (төрелер)", "Қожалар"], orta: ["Билер", "Батырлар", "Ақсақалдар"], kishi: ["Байлар", "Қара халық", "Құлдар мен төлеңгіттер"] };
+const PT = { uly:["Хан", "Сұлтандар (төрелер)", "Қожалар"], orta:["Билер", "Батырлар", "Ақсақалдар"], kishi:["Байлар", "Қара халық", "Құлдар мен төлеңгіттер"] };
 $("#wsPoster").innerHTML = DATA.viewTasks.map(([g, h]) => `<section class="page">
   <div class="hd"><span class="ico">🖼</span><div><small>Жұмыс парағы №3 · Постер шаблоны (A3-ке үлкейтуге болады)</small><h1>Шағын постер: ${esc(h.split("·")[1].trim())}</h1></div><span class="no">Балл<b>2</b></span></div>
   <div class="who"><span>Топ мүшелері:</span><span>Сынып: 10</span><span><span class="gtag" style="--c:${GC[g]}">«${GN[g]}» тобы</span></span><span>Күні:</span></div>
@@ -301,7 +300,7 @@ $("#wsPoster").innerHTML = DATA.viewTasks.map(([g, h]) => `<section class="page"
 $("#wsQuiz").innerHTML = DATA.quiz.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q[0])}</b><div class="o">${q[1].map((o, j) => `<span>${"ABCD"[j]}) ${esc(o)}</span>`).join("")}</div></div>`).join("");
 const cs = DATA.court[6];
 $("#wsCase").innerHTML = `<b>⚖️ Дау.</b> ${esc(cs.q)}<div style="margin-top:4px">${cs.o.map((o, k) => `<b>${"АӘБ"[k]})</b> ${esc(o)}`).join(" &nbsp; ")}</div><div class="small" style="margin-top:4px">Шешіміңді «Неге?» деген сұраққа жауап беріп дәлелде.</div>`;
-$("#jr").innerHTML = `<tr><th>№</th><th style="text-align:left">Аты-жөні</th><th>Тобы</th>${DATA.marks.map(m => `<th>${esc(m[1])}<small>0–${m[2]}</small></th>`).join("")}<th style="background:#f2c14e">Балл<small>/10</small></th></tr>` + Array.from({ length: 30 }, (_, i) => `<tr><td>${i + 1}</td><td></td><td></td>${DATA.marks.map(() => "<td></td>").join("")}<td></td></tr>`).join("");
+$("#jr").innerHTML = `<tr><th>№</th><th style="text-align:left">Аты-жөні</th><th>Тобы</th>${DATA.marks.map(m => `<th>${esc(m[1])}<small>0–${m[2]}</small></th>`).join("")}<th style="background:#f2b705">Балл<small>/10</small></th></tr>` + Array.from({ length:30 }, (_, i) => `<tr><td>${i + 1}</td><td></td><td></td>${DATA.marks.map(() => "<td></td>").join("")}<td></td></tr>`).join("");
 $("#keyCourt").textContent = DATA.court.map((c, i) => `${i + 1} — ${c.o[c.a]}`).join("; ") + `. ЖП №4-тегі дау: ${"АӘБ"[cs.a]}) ${cs.o[cs.a]}.`;
 $("#keyQuiz").textContent = DATA.quiz.map((q, i) => `${i + 1} — ${"ABCD"[q[2]]}`).join("; ");
 $("#keyZhuz").insertAdjacentHTML("beforeend", Object.values(DATA.zhuz).map(z => `<tr><td><b>${esc(z.n)}</b></td><td>${esc(z.t)}</td><td>${esc(z.r)}</td><td>${esc(z.b)}</td></tr>`).join(""));

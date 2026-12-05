@@ -35,11 +35,11 @@ $("#eaglePath").setAttribute("d", "M200 70 C185 60 170 52 150 50 C120 46 90 40 6
   for (let x = -260; x < W + 260; x += 86) k += `<line x1="${x}" y1="640" x2="${x + 260}" y2="${H}"/><line x1="${x + 260}" y1="640" x2="${x}" y2="${H}"/>`;
   const kul = Array.from({ length: 6 }, (_, i) => `<path d="M${X - 150} ${Y + 90} Q${X} ${Y + 300 - i * 20} ${X + 150} ${Y + 90}" transform="rotate(${i * 30 - 75} ${X} ${Y + 90})"/>`).join("");
   $(".bg").insertAdjacentHTML("afterbegin", `<svg class="nomad-bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice"><defs>
-    <radialGradient id="nbS" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".18" stop-color="#e59b4a"/><stop offset=".45" stop-color="#9a3a1e"/><stop offset=".75" stop-color="#5a170c"/><stop offset="1" stop-color="#2a0905"/></radialGradient>
+    <radialGradient id="nbS" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".18" stop-color="#e8482f"/><stop offset=".45" stop-color="#a3101d"/><stop offset=".75" stop-color="#7a0a14"/><stop offset="1" stop-color="#52060e"/></radialGradient>
     <linearGradient id="nbU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#c9772f"/><stop offset="1" stop-color="#6e2a10"/></linearGradient>
     <linearGradient id="nbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c0" stop-opacity=".45"/><stop offset="1" stop-color="#fff1c0" stop-opacity="0"/></linearGradient>
     <linearGradient id="nbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#9a6a12"/></linearGradient>
-    <linearGradient id="nbK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e1d16"/><stop offset="1" stop-color="#3a0c07"/></linearGradient></defs>
+    <linearGradient id="nbK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3121f"/><stop offset="1" stop-color="#6e0812"/></linearGradient></defs>
     <rect width="${W}" height="${H}" fill="url(#nbS)"/>
     <g fill="url(#nbR)" opacity=".55">${rays}</g>
     <g fill="none" stroke="url(#nbU)" stroke-width="15" stroke-linecap="round" opacity=".75">${u}</g>
@@ -235,7 +235,7 @@ function zShow(k) { const z = DATA.zhuz[k]; $("#zInfo").style.setProperty("--c",
   $("#zInfo").innerHTML = `<h3 style="color:${GC[k]}">${z.n}</h3><dl><dt>${icon("📍", "ico3d sm")} Аумағы</dt><dd>${z.t}</dd><dt>${icon("🌳", "ico3d sm")} Негізгі рулары</dt><dd>${z.r}</dd><dt>${icon("⚖️", "ico3d sm")} Атақты биі</dt><dd>${z.b}</dd><dt>${icon("✨", "ico3d sm")} Ерекшелігі</dt><dd>${z.x}</dd></dl>`;
   $$(".zb").forEach(b => b.classList.toggle("on", b.dataset.z === k)); }
 /* карта: глобустың үстінен ашылады */
-const MZ = { uly: ["#ff7a6b", "#c0392b", "#7a1912"], orta: ["#fff1b8", "#f2c14e", "#a8781f"], kishi: ["#9ff2f8", "#2bc0cf", "#0f6f7a"] };
+const MZ = { uly: ["#8fb4ff", "#1d4fa3", "#0c2c66"], orta: ["#fff1b8", "#f2c14e", "#a8781f"], kishi: ["#9ff2f8", "#2bc0cf", "#0f6f7a"] };
 (() => { const M = window.MAPD; if (!M) return;
   const g = Object.entries(MZ).map(([k, c]) => `<linearGradient id="mz_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join("");
   $("#zMap").innerHTML = `<svg viewBox="0 0 1000 600" aria-label="Үш жүздің картасы"><defs>${g}
@@ -457,7 +457,7 @@ $$("#ctabs button").forEach(b => b.onclick = () => { $$("#ctabs button").forEach
 
 /* 7. Рефлексия: «Киіз үй тігеміз» */
 let rc = store.get("ref", { shan: 0, uyq: 0, kere: 0 }), notes = store.get("notes", []), clsN = store.get("clsN", 20), yb = null;
-const RL = [["kere", "Кереге", "Тақырыпты білдім: топтарды атай аламын", "#1f9aa8"], ["uyq", "Уық", "Түсіндім: әр топтың құқығы мен рөлін айта аламын", "#c0392b"], ["shan", "Шаңырақ", "Басқаға түсіндіріп, өз ойымды дәлелдей аламын", "#d4a017"]];
+const RL = [["kere", "Кереге", "Тақырыпты білдім: топтарды атай аламын", "#1f9aa8"], ["uyq", "Уық", "Түсіндім: әр топтың құқығы мен рөлін айта аламын", "#1d4fa3"], ["shan", "Шаңырақ", "Басқаға түсіндіріп, өз ойымды дәлелдей аламын", "#d4a017"]];
 $("#clsN").value = clsN;
 function stepTxt(p) { return p >= 1 ? "🎉 Киіз үй тігілді! Шаңырағымыз биік болсын!" : p >= .8 ? "Киіз жабылып жатыр…" : p >= .65 ? "Шаңырақ көтерілуде…" : p >= .3 ? "Уықтар шаншылуда…" : p > 0 ? "Кереге жайылуда…" : "Бірінші болып басыңыз!"; }
 function drawRef(bump) { store.set("ref", rc); store.set("notes", notes); store.set("clsN", clsN);

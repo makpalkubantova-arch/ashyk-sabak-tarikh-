@@ -107,7 +107,7 @@ body.on-home .gbar{display:none}
 .pst p{display:none}
 .vtasks>p.muted{display:none}
 /* ===== билер соты: дау — басты көрініс (Gemini суреті) ===== */
-#courtBox{display:flex!important;flex-direction:column;min-height:calc(100vh - 300px);padding:14px 18px 16px!important;background:linear-gradient(180deg,rgba(20,6,3,.25) 0%,rgba(20,6,3,0) 20%,rgba(20,6,3,.2) 50%,rgba(20,6,3,.9) 70%),url("media/biler-soty.jpg") center 22%/cover no-repeat!important;overflow:hidden}
+#courtBox{display:flex!important;flex-direction:column;min-height:calc(100vh - 300px);padding:14px 18px 16px!important;background:linear-gradient(180deg,rgba(50,4,8,.25) 0%,rgba(50,4,8,0) 20%,rgba(50,4,8,.2) 50%,rgba(50,4,8,.9) 70%),url("media/biler-soty.jpg") center 22%/cover no-repeat!important;overflow:hidden}
 #courtBox[hidden]{display:none!important}
 #courtBox .ct-top{position:relative;z-index:2}
 #courtBox .ct-road button{width:40px;height:40px;font-size:17px;border-radius:12px;background:rgba(58,15,8,.78);backdrop-filter:blur(3px)}
@@ -117,7 +117,7 @@ body.on-home .gbar{display:none}
 #courtBox .ct-q{font-size:clamp(22px,2.2vw,32px)!important;line-height:1.2;color:#fff8e6;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.7);margin:10px 0 16px!important;max-width:1100px}
 #courtBox .ct-opts button{min-height:78px!important;flex-direction:row!important;gap:12px!important;font-size:18px!important;padding:12px 14px!important;background:rgba(48,12,6,.78)!important;backdrop-filter:blur(6px);border:1px solid rgba(242,193,78,.6)!important}
 #courtBox .ct-opts .ok{background:rgba(31,122,85,.9)!important}#courtBox .ct-opts .bad{background:rgba(160,30,45,.9)!important}
-#courtBox .ct-e{font-size:14px!important;line-height:1.4;padding:8px 12px!important;margin:10px 0 0!important;max-width:900px;background:rgba(20,6,3,.75)!important}
+#courtBox .ct-e{font-size:14px!important;line-height:1.4;padding:8px 12px!important;margin:10px 0 0!important;max-width:900px;background:rgba(50,4,8,.75)!important}
 #courtBox .ct-e+*,#courtBox .ct-case .btn{font-size:14px!important;padding:8px 14px!important}
 /* ===== бір экран = бір кезең ===== */
 .tab-off{display:none!important}
@@ -131,10 +131,10 @@ body.on-home .gbar{display:none}
 .has-vbig #zgBlock .zg-side{position:fixed!important;z-index:81!important;bottom:30px!important;right:32px!important;top:auto!important}
 .has-vbig #zgBlock .zinfo{position:fixed!important;z-index:81!important;right:32px!important;bottom:82px!important}
 .stabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.stabs button{display:flex;align-items:center;gap:8px;font:800 15px var(--display);padding:8px 16px 8px 8px;border-radius:14px;border:1px solid rgba(232,193,100,.7);background:linear-gradient(180deg,#9a3a1e,#5e1a0e);color:var(--ink);cursor:pointer}
+.stabs button{display:flex;align-items:center;gap:8px;font:800 15px var(--display);padding:8px 16px 8px 8px;border-radius:14px;border:1px solid rgba(232,193,100,.7);background:linear-gradient(180deg,#c8172a,#8e0c18);color:var(--ink);cursor:pointer}
 .stabs button b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15);font-size:14px}
 .stabs button.on{background:var(--goldgrad);color:#2a1a04;box-shadow:0 0 18px rgba(242,193,78,.45)}
-.stabs button.on b{background:#3a0f08;color:#f2c14e}
+.stabs button.on b{background:#6a0812;color:#f2c14e}
 @media (min-width:1001px) and (min-height:600px){
  html,body{height:100%;overflow:hidden!important}
  #stages{height:calc(100vh - 72px)!important;padding-top:12px!important;padding-bottom:98px!important;box-sizing:border-box!important;overflow:hidden!important}
@@ -144,7 +144,7 @@ body.on-home .gbar{display:none}
  .stage.active>.stage-head h2{font-size:clamp(24px,2.3vw,34px)!important;margin:0!important;line-height:1.15}
  .stage.active>.stage-head .ph2{display:inline!important;font-size:.45em!important;margin-right:10px;vertical-align:middle}
  .stage.active>.stage-head .big-badge{width:66px!important;height:66px!important;top:50%!important;right:20px!important;bottom:auto!important;transform:translateY(-50%)!important}
- .stage.active>.stu{grid-column:1;grid-row:2;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:10px!important;margin:0!important;padding:16px 14px!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(70,18,10,.95),rgba(36,9,5,.95))!important;overflow:auto;min-height:0}
+ .stage.active>.stu{grid-column:1;grid-row:2;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:10px!important;margin:0!important;padding:16px 14px!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(120,8,18,.95),rgba(70,4,10,.95))!important;overflow:auto;min-height:0}
  .stage.active>.stu .q{font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px!important;text-align:left}
  .stage.active>.stu .step{display:flex!important;align-items:flex-start;gap:10px;text-align:left;font-size:17px!important;line-height:1.3;padding:10px 12px!important;border-radius:14px!important;white-space:normal!important}
  .stage.active>.stu .step i{flex:none}
@@ -245,11 +245,11 @@ body.on-home .gbar{display:none}
 .mk-t{display:inline-grid;place-items:center;min-width:40px;height:34px;border-radius:10px;font:900 18px var(--display);background:rgba(255,255,255,.08)}
 .mk-t.hi{background:#1f7a55;color:#fff}.mk-t.mid{background:#a8781f;color:#fff}.mk-t.lo{background:#8e1d2c;color:#fff}
 /* ===== «Көкпар» сайысы ===== */
-.kp-arena{border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(20,6,3,0) 30%,rgba(20,6,3,.55) 100%),linear-gradient(180deg,rgba(20,6,3,.05),rgba(20,6,3,.35)),url(media/kokpar-alany.jpg) center 55%/cover;box-shadow:inset 0 0 0 2px rgba(242,193,78,.55)}
+.kp-arena{border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(50,4,8,0) 30%,rgba(50,4,8,.55) 100%),linear-gradient(180deg,rgba(50,4,8,.05),rgba(50,4,8,.35)),url(media/kokpar-alany.jpg) center 55%/cover;box-shadow:inset 0 0 0 2px rgba(242,193,78,.55)}
 .kp-arena svg{display:block;width:100%;height:100%;max-height:none}
 .kp-ring{fill:rgba(120,70,20,.18);stroke:rgba(255,241,184,.5);stroke-width:2;stroke-dasharray:10 8}
 .kp-tri{fill:none;stroke:rgba(255,241,184,.18);stroke-width:2}.kp-mid{fill:none;stroke:rgba(255,241,184,.5);stroke-width:2;stroke-dasharray:4 4}
-.kp-goal .kz{fill:rgba(0,0,0,.45);stroke:var(--c);stroke-width:6}.kp-goal .kz2{fill:#2a0f08;stroke:#f2c14e;stroke-width:2}
+.kp-goal .kz{fill:rgba(0,0,0,.45);stroke:var(--c);stroke-width:6}.kp-goal .kz2{fill:#4a0610;stroke:#f2c14e;stroke-width:2}
 .kp-goal.act .kz{filter:drop-shadow(0 0 10px var(--c));animation:kpPulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .kp-goal.win .kz2{fill:#f2c14e}.kp-goal.win .kp-sc{fill:#3a1408}
 .kp-sc{font:900 26px var(--display);fill:#fff1b8;text-anchor:middle}.kp-nm{font:800 17px var(--display);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:4px}
@@ -263,7 +263,7 @@ body.on-home .gbar{display:none}
 #st-quiz .sq-card p{font-size:clamp(22px,1.9vw,32px)}
 #st-quiz .sq-bin{padding:10px}#st-quiz .sq-bin span{font-size:30px}#st-quiz .sq-bin b{font-size:20px}
 @media(max-width:1100px){#st-quiz .sq{grid-template-columns:1fr}}
-.sq-bin.opt{--bc:linear-gradient(180deg,#8a3019,#4e150c);flex-direction:row;justify-content:flex-start;gap:10px;text-align:left;border-radius:16px}
+.sq-bin.opt{--bc:linear-gradient(180deg,#b3121f,#7e0a14);flex-direction:row;justify-content:flex-start;gap:10px;text-align:left;border-radius:16px}
 .sq-bin.opt i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f2c14e;color:#3a1408;font:900 17px var(--display);font-style:normal}.sq-bin.opt b{font-size:19px}
 @keyframes kpPulse{50%{transform:scale(1.08)}}
 @keyframes kpJerk{50%{transform:translateY(-6px) rotate(-6deg)}}
@@ -276,7 +276,7 @@ body.on-home .gbar{display:none}
 .sq-who{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 14px;border-radius:16px;background:rgba(0,0,0,.25);border-left:8px solid var(--c);font:700 18px var(--display)}
 .sq-who b{color:var(--c);filter:brightness(1.5)}.sq-name{font:700 24px var(--serif);color:#fff1b8}.sq-who small{margin-left:auto;font:800 13px var(--display);color:var(--g2);letter-spacing:.06em;text-transform:uppercase}
 .sq-timer{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f2c14e calc(var(--p)*360deg),rgba(255,255,255,.12) 0)}
-.sq-timer i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#3a0f08;font:900 21px var(--display);font-style:normal;color:#fff1b8}
+.sq-timer i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#6a0812;font:900 21px var(--display);font-style:normal;color:#fff1b8}
 .btn.sm{padding:6px 10px;font-size:16px}
 .sq-mid{display:flex;justify-content:center}
 .sq-card{position:relative;z-index:5;max-width:820px;width:100%;padding:14px 26px 12px;text-align:center;border-radius:20px;cursor:grab;touch-action:none;user-select:none;
@@ -289,7 +289,7 @@ body.on-home .gbar{display:none}
 .sq-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .sq-bin{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border-radius:22px 22px 14px 14px;cursor:pointer;color:#fff;
   border:2px dashed rgba(255,241,184,.6);background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 40%),var(--bc);transition:transform .2s,box-shadow .2s}
-.sq-bin.ak{--bc:linear-gradient(180deg,#e9dcc0,#b49c6c);color:#3a1408}.sq-bin.hal{--bc:linear-gradient(180deg,#8a3019,#4e150c)}.sq-bin.tau{--bc:linear-gradient(180deg,#4a3a34,#1f1512)}
+.sq-bin.ak{--bc:linear-gradient(180deg,#e9dcc0,#b49c6c);color:#3a1408}.sq-bin.hal{--bc:linear-gradient(180deg,#b3121f,#7e0a14)}.sq-bin.tau{--bc:linear-gradient(180deg,#4a3a34,#1f1512)}
 .sq-bin span{font-size:38px;line-height:1}.sq-bin b{font:800 24px var(--display)}.sq-bin small{font:600 14px var(--display);opacity:.8}
 .sq-bin:not([disabled]):hover,.sq-bin.over{transform:translateY(-6px) scale(1.03);border-style:solid;border-color:#f2c14e;box-shadow:0 0 0 3px #f2c14e,0 0 30px rgba(242,193,78,.6)}
 .sq-bin.ok{border:3px solid #3fbf8a;box-shadow:0 0 0 3px #3fbf8a,0 0 34px rgba(63,191,138,.7)}.sq-bin.bad{border:3px solid #c8354b;box-shadow:0 0 0 3px #c8354b}.sq-bin.dim{opacity:.4}
@@ -305,7 +305,7 @@ body.on-home .gbar{display:none}
 #st-quiz .sq-who{flex-wrap:nowrap}#st-quiz .sq-who small{margin-left:auto;white-space:nowrap}
 #st-quiz .kp-arena svg{transform:scale(1.12)}
 /* ===== «Алтын асық» нәтиже беті ===== */
-.rating{padding:16px!important;background:linear-gradient(90deg,rgba(36,9,5,.92),rgba(36,9,5,.75)),url(media/kurultai.jpg) center/cover!important}
+.rating{padding:16px!important;background:linear-gradient(90deg,rgba(70,4,10,.92),rgba(70,4,10,.75)),url(media/kurultai.jpg) center/cover!important}
 .rt{display:grid;grid-template-columns:minmax(300px,.75fr) minmax(0,1.7fr);gap:20px;height:calc(100vh - 330px);min-height:440px}
 .rt h3{font:700 26px var(--serif);color:var(--g2);margin:0}.rt h3 small{font:600 14px var(--display);color:#fff1b8;opacity:.75}
 .rt-left{display:flex;flex-direction:column;padding:14px;border-radius:20px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(242,193,78,.35)}
