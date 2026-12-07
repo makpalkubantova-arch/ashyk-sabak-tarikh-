@@ -50,3 +50,4 @@ body,.bg{background:#6e0812!important}
 /* топ түсімен жазылған мәтін қызыл барқытта анық оқылсын */
 .pv small,.task small,.mk-h b,.ln,.vt b,.pst small{color:color-mix(in srgb,var(--c) 40%,#fff)!important;text-shadow:0 1px 2px rgba(40,0,6,.6)}
 .pick-turn b,#turnInfo b{filter:brightness(1.8)}
+.goals ol{margin:0 0 6px;padding-left:20px;font-size:15px;line-height:1.45}.goals ol li{margin-bottom:4px}.goals ol li::marker{font-weight:800;color:var(--g2)}
