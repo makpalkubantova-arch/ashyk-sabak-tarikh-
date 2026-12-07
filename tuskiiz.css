@@ -1,53 +1,91 @@
 /* ===================================================================
-   «ТҰСКИІЗ» түсі: қызыл барқыт фон, ақ киіз панельдер, алтын кесте жиек,
-   жасыл жібек батырмалар. nomad.css-тен кейін жүктеледі.
+   «ТҰСКИІЗ · КҮНДІЗГІ ОРДА» — ашық нұсқа.
+   Фон: күндізгі ордадан далаға көрініс. Панельдер — ақ киіз,
+   жиектері алтын кесте, тақырыптар қызыл, батырмалар қызыл / алтын / жасыл.
+   nomad.css-тен кейін жүктеледі.
    =================================================================== */
 :root{
-  --tk-red:#b3121f; --tk-red2:#7e0a14; --tk-red3:#d42a2f; --tk-gold:#f2b705; --tk-gold2:#c98f00; --tk-green:#0f7a5a; --tk-green2:#0a5c43; --tk-blue:#1d4fa3; --tk-felt:#fff4e2; --tk-felt2:#f7e6c4; --tk-ink:#3a0a0e;
-  --g1:#fff3c4; --g2:#f2b705; --g3:#c98f00; --g4:#8a5a00;
+  --tk-red:#b3121f; --tk-red2:#8e0c18; --tk-gold:#f2b705; --tk-gold2:#c98f00; --tk-green:#0f7a5a; --tk-blue:#1d4fa3;
+  --ink:#2e1410; --ink2:#5a2a1e; --muted:#7a5440;
+  --g1:#fff3c4; --g2:#b3121f; --g3:#c98f00; --g4:#8a5a00;
   --goldgrad:linear-gradient(180deg,#fff3c4 0%,#ffd84a 40%,#f2b705 65%,#c98f00 100%);
-  --panel:linear-gradient(180deg,#d42a35 0%,#a3101d 45%,#7e0a14 100%);
-  --frame:inset 0 0 0 2px #f2b705,inset 0 0 0 6px #fff4e2,inset 0 0 0 7px rgba(179,18,31,.55),0 20px 44px -20px rgba(60,0,8,.7);
-  --line:rgba(242,183,5,.8);
+  --panel:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,250,240,.95) 100%);
+  --frame:inset 0 0 0 1.5px rgba(242,183,5,.9),0 18px 40px -18px rgba(60,40,20,.35);
+  --line:rgba(201,143,0,.55);
+  --paper:#fffaf0; --navy:#fff6e6;
 }
-body,.bg{background:#6e0812!important}
-.bg::after{background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(60,0,8,.35) 100%)!important}
+body{color:var(--ink)}
+/* фон: күндізгі орда */
+.nomad-bg{display:none!important}
+.bg,body.on-home .bg{background:#cfe8f7 url("media/orda-kun.jpg") center 30%/cover no-repeat!important;animation:none!important}
+.bg::after,body.on-home .bg::after{background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,250,240,.28) 60%,rgba(255,246,230,.55) 100%)!important}
+body.on-home .bg::after{background:linear-gradient(90deg,rgba(255,250,240,.82) 0%,rgba(255,250,240,.45) 45%,rgba(255,255,255,0) 70%)!important}
 
-/* басқы жолақ пен нұсқаулық — ақ киіз; негізгі панельдер — қызыл барқыт, алтын кесте жиекті */
-.stage .stage-head.glass,.stage .stage-head{--ink:#3a0a0e;--ink2:#5e1a16;--muted:#8a5a46;background:linear-gradient(180deg,#fffaf0,#fff0d6)!important;box-shadow:inset 0 0 0 2px #f2b705,inset 0 0 0 6px #fffaf0,inset 0 0 0 7px rgba(179,18,31,.5),0 16px 34px -18px rgba(40,0,6,.8)!important}
-.stage-head h2,.stage-head h2 *{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--tk-red)!important;filter:none!important;text-shadow:0 1px 0 #fff}
-.stage .stage-head.hd2 h2 .ph2,.stage .stage-head .ph2{background:none!important;color:var(--tk-green)!important;-webkit-text-fill-color:var(--tk-green)!important}
-.stage .stage-head.hd2 .meta span,.hd2 .meta span{background:#fff!important;color:#5e1a16!important;border:1px solid rgba(242,183,5,.9)!important}
+/* панельдер — ақ киіз */
+.glass{background:var(--panel)!important;box-shadow:var(--frame)!important;color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.glass h2,.glass h3,.sub,h3.sub{color:var(--tk-red)!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:none!important}
+.muted,.small{color:var(--muted)!important}
+
+/* жоғарғы жолақ — ақ, астында кесте */
+.topbar{background:rgba(255,255,255,.92)!important;box-shadow:0 6px 20px -10px rgba(60,40,20,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.topbar::after{background:repeating-linear-gradient(90deg,#b3121f 0 14px,#f2b705 14px 18px,#0f7a5a 18px 22px,#f2b705 22px 26px)!important;height:3px!important;bottom:-3px!important}
+.brand-text b{color:var(--tk-red)!important;-webkit-text-fill-color:currentColor!important;background:none!important}.brand-text small{color:var(--muted)!important}
+.ph{background:#fff!important;border:1px solid rgba(201,143,0,.45)!important;color:var(--ink)!important;box-shadow:none!important}
+.ph .mn{color:var(--muted)!important}
+.ph.on,.ph.cur{background:linear-gradient(180deg,#ffe58a,#f2b705)!important;color:#3a2000!important}
+.clock,.icon-btn,.side-toggle{background:#fff!important;border:1px solid rgba(201,143,0,.5)!important;color:var(--tk-red)!important;box-shadow:none!important}
+.clock b,.clock i{color:var(--tk-red)!important}.clock small{color:var(--muted)!important}
+
+/* бүйір мәзір */
+.side{background:rgba(255,255,255,.97)!important;border:1.5px solid #f2b705!important;box-shadow:0 20px 50px -18px rgba(60,40,20,.45)!important}
+.si{color:var(--ink)!important}.si small{color:var(--muted)!important}.si.on{background:#fff3c4!important}
+.side h4,.side .grp{color:var(--tk-red)!important}
+
+/* кезең тақырыбы */
+.stage .stage-head.glass,.stage .stage-head{background:rgba(255,255,255,.95)!important;box-shadow:inset 0 0 0 1.5px rgba(242,183,5,.9),inset 0 -4px 0 #b3121f,0 14px 30px -16px rgba(60,40,20,.35)!important}
+.stage-head h2,.stage-head h2 *{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--tk-red)!important;-webkit-text-fill-color:var(--tk-red)!important;filter:none!important;text-shadow:none!important}
+.stage .stage-head.hd2 h2 .ph2,.stage .stage-head .ph2{color:var(--tk-green)!important;-webkit-text-fill-color:var(--tk-green)!important}
+.stage .stage-head.hd2 .meta span,.hd2 .meta span{background:#fff8e6!important;color:var(--ink2)!important;border:1px solid rgba(242,183,5,.9)!important}
 .stage .stage-head.hd2 .meta b,.hd2 .meta b{color:var(--tk-red)!important}
-.stage .stage-head.hd2 .say,.say{color:#5e1a16!important}
+.stage .stage-head.hd2 .say,.say{color:var(--ink2)!important}
 
-/* жоғарғы жолақ, бүйір, төменгі жолақ — қызыл барқыт */
-.topbar{background:linear-gradient(180deg,#c8172a,#8e0c18)!important}
-.topbar::after{background:repeating-linear-gradient(90deg,#f2b705 0 10px,#0f7a5a 10px 14px,#f2b705 14px 24px,#1d4fa3 24px 28px)!important;height:4px!important;bottom:-4px!important}
-.side{background:linear-gradient(180deg,#b3121f,#7e0a14)!important;border:2px solid #f2b705!important}
-.pager{background:linear-gradient(180deg,#c8172a,#8e0c18)!important;border:2px solid #f2b705!important}
-.ph{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,216,74,.7)!important;color:#fff4e2!important}
-.ph .mn{color:#ffe3a8!important}
-.clock,.icon-btn,.side-toggle{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,216,74,.8)!important}
-.brand-text b{color:#ffd84a!important}.brand-text small{color:#ffe3c8!important}
-.si{color:#fff4e2!important}.si small{color:#ffd9c0!important}.si.on{background:rgba(255,216,74,.22)!important}
-
-/* оқушы нұсқаулығы жолағы */
-.stu,.stage.active>.stu{background:linear-gradient(180deg,#fffaf0,#fff0d6)!important;border:2px solid #f2b705!important;box-shadow:0 12px 26px -14px rgba(40,0,6,.7)!important}
-.stu .pts{background:#fff!important;border:1px solid #f2b705!important;color:#7e0a14!important}
-.stu .q,.stu .ar{color:var(--tk-red)!important}
-.stu .step{background:#fff!important;color:#3a0a0e!important;border:1px solid rgba(179,18,31,.25)!important}
+/* оқушы нұсқаулығы */
+.stu,.stage.active>.stu{background:rgba(255,255,255,.95)!important;border:1.5px solid #f2b705!important;box-shadow:0 12px 26px -14px rgba(60,40,20,.35)!important;color:var(--ink)}
+.stu .q,.stu .ar,.stu h4{color:var(--tk-red)!important}
+.stu .step{background:#fff8e6!important;color:var(--ink)!important;border:1px solid rgba(201,143,0,.35)!important}
+.stu .pts{background:#fff!important;border:1px solid #f2b705!important;color:var(--tk-red2)!important}
 
 /* батырмалар */
-.btn.glass{background:linear-gradient(180deg,#139b72,#0a5c43)!important;border:1px solid #ffd84a!important;color:#fff!important;box-shadow:0 5px 0 #063a2a,inset 0 1px 0 rgba(255,255,255,.3)!important}
-.btn.primary,.btn.gold{box-shadow:0 5px 0 #8a5a00,0 0 18px rgba(242,183,5,.4),inset 0 1px 0 rgba(255,255,255,.8)!important}
-.timer{background:radial-gradient(circle,#c8172a,#7e0a14)!important;box-shadow:0 0 0 3px #f2b705,0 0 26px rgba(242,183,5,.5)!important}
+.btn.glass{background:linear-gradient(180deg,#14a079,#0c6b4f)!important;border:0!important;color:#fff!important;box-shadow:0 4px 0 #075039,inset 0 1px 0 rgba(255,255,255,.35)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn.primary{background:linear-gradient(180deg,#d42a35,#a3101d)!important;color:#fff!important;box-shadow:0 4px 0 #6e0812,inset 0 1px 0 rgba(255,255,255,.35)!important;border:0!important}
+.btn.gold{box-shadow:0 4px 0 #a87400,inset 0 1px 0 rgba(255,255,255,.8)!important;color:#3a2000!important}
+.pager{background:rgba(255,255,255,.95)!important;border:1.5px solid #f2b705!important;color:var(--ink)!important;box-shadow:0 10px 24px -12px rgba(60,40,20,.4)!important}
+.pager *{color:var(--ink)}
+.timer{background:radial-gradient(circle,#d42a35,#8e0c18)!important;box-shadow:0 0 0 3px #f2b705,0 10px 24px -8px rgba(60,40,20,.5)!important}
+.timer *{color:#fff}
 .toast{color:#3a0a0e!important}
 
-/* барқыт панельдің ішкі тақтайшалары: қою қызыл, мәтін ашық */
-.mk-g,.sq-who,.rt-left,.rt-row{background:rgba(60,0,8,.35)!important}
-.glass{box-shadow:inset 0 0 0 2px #f2b705,inset 0 0 0 6px rgba(126,10,20,.9),inset 0 0 0 7px rgba(255,216,74,.55),0 20px 44px -20px rgba(40,0,6,.85)!important}
-/* топ түсімен жазылған мәтін қызыл барқытта анық оқылсын */
-.pv small,.task small,.mk-h b,.ln,.vt b,.pst small{color:color-mix(in srgb,var(--c) 40%,#fff)!important;text-shadow:0 1px 2px rgba(40,0,6,.6)}
-.pick-turn b,#turnInfo b{filter:brightness(1.8)}
-.goals ol{margin:0 0 6px;padding-left:20px;font-size:15px;line-height:1.45}.goals ol li{margin-bottom:4px}.goals ol li::marker{font-weight:800;color:var(--g2)}
+/* ішкі тақтайшалар: ашық */
+.mk-g,.sq-who,.rt-left,.rt-row,.vt,.pv,.task,.pst{background:#fff8e6!important;color:var(--ink)}
+.rt-row.r1{background:linear-gradient(90deg,#ffe58a,#fff8e6)!important}
+.rt-nm b,.sq-name,.rt-rk,.rt-t{color:var(--tk-red)!important}.rt-nm small,.sq-who small{color:var(--muted)!important}
+.sq-timer i{background:#fff!important;color:var(--tk-red)!important}
+.pv small,.task small,.mk-h b,.ln,.vt b,.pst small{color:var(--c)!important;filter:saturate(1.2) brightness(.8);text-shadow:none}
+.kp-arena{box-shadow:inset 0 0 0 2px #f2b705!important}
+.goals ol li::marker{color:var(--tk-red)}
+
+/* ашық фондағы ашық мәтіндерді қоюлату */
+.mk-all b,.mk-h em{color:var(--tk-red)!important}
+.rt h3 small{color:var(--muted)!important;opacity:1}
+.vintro b{color:var(--tk-red)!important}
+.pick-name{color:var(--tk-red)!important}
+.rt-aq svg{fill:#efe3cc!important;stroke:#c9a46a!important}
+.rt-aq svg.on{fill:url(#aqG)!important;stroke:#8a5a00!important}
+.rt-row.silver .rt-aq svg.on{filter:saturate(.15) brightness(1.05)!important}
+/* басты бет */
+.eyebrow{background:#fff!important;color:var(--tk-red2)!important;border:1px solid rgba(242,183,5,.9)!important;box-shadow:0 6px 16px -10px rgba(60,40,20,.4)!important}
+.meta-chips span{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(242,183,5,.8)!important;box-shadow:none!important}
+.mega .l1{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+.mega .l2,.mega .l2s{-webkit-text-stroke:1.5px #8a5a00;filter:drop-shadow(0 3px 0 rgba(138,90,0,.35))}
+.hero-sub{color:var(--ink)!important}
+.yb-bar span{color:var(--tk-red2)!important;text-shadow:none!important}.yb-bar{background:#f3e6cc!important}

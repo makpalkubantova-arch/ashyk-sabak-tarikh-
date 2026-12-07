@@ -1,0 +1,53 @@
+/* ===================================================================
+   «ТҰСКИІЗ» түсі: қызыл барқыт фон, ақ киіз панельдер, алтын кесте жиек,
+   жасыл жібек батырмалар. nomad.css-тен кейін жүктеледі.
+   =================================================================== */
+:root{
+  --tk-red:#b3121f; --tk-red2:#7e0a14; --tk-red3:#d42a2f; --tk-gold:#f2b705; --tk-gold2:#c98f00; --tk-green:#0f7a5a; --tk-green2:#0a5c43; --tk-blue:#1d4fa3; --tk-felt:#fff4e2; --tk-felt2:#f7e6c4; --tk-ink:#3a0a0e;
+  --g1:#fff3c4; --g2:#f2b705; --g3:#c98f00; --g4:#8a5a00;
+  --goldgrad:linear-gradient(180deg,#fff3c4 0%,#ffd84a 40%,#f2b705 65%,#c98f00 100%);
+  --panel:linear-gradient(180deg,#d42a35 0%,#a3101d 45%,#7e0a14 100%);
+  --frame:inset 0 0 0 2px #f2b705,inset 0 0 0 6px #fff4e2,inset 0 0 0 7px rgba(179,18,31,.55),0 20px 44px -20px rgba(60,0,8,.7);
+  --line:rgba(242,183,5,.8);
+}
+body,.bg{background:#6e0812!important}
+.bg::after{background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(60,0,8,.35) 100%)!important}
+
+/* басқы жолақ пен нұсқаулық — ақ киіз; негізгі панельдер — қызыл барқыт, алтын кесте жиекті */
+.stage .stage-head.glass,.stage .stage-head{--ink:#3a0a0e;--ink2:#5e1a16;--muted:#8a5a46;background:linear-gradient(180deg,#fffaf0,#fff0d6)!important;box-shadow:inset 0 0 0 2px #f2b705,inset 0 0 0 6px #fffaf0,inset 0 0 0 7px rgba(179,18,31,.5),0 16px 34px -18px rgba(40,0,6,.8)!important}
+.stage-head h2,.stage-head h2 *{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--tk-red)!important;filter:none!important;text-shadow:0 1px 0 #fff}
+.stage .stage-head.hd2 h2 .ph2,.stage .stage-head .ph2{background:none!important;color:var(--tk-green)!important;-webkit-text-fill-color:var(--tk-green)!important}
+.stage .stage-head.hd2 .meta span,.hd2 .meta span{background:#fff!important;color:#5e1a16!important;border:1px solid rgba(242,183,5,.9)!important}
+.stage .stage-head.hd2 .meta b,.hd2 .meta b{color:var(--tk-red)!important}
+.stage .stage-head.hd2 .say,.say{color:#5e1a16!important}
+
+/* жоғарғы жолақ, бүйір, төменгі жолақ — қызыл барқыт */
+.topbar{background:linear-gradient(180deg,#c8172a,#8e0c18)!important}
+.topbar::after{background:repeating-linear-gradient(90deg,#f2b705 0 10px,#0f7a5a 10px 14px,#f2b705 14px 24px,#1d4fa3 24px 28px)!important;height:4px!important;bottom:-4px!important}
+.side{background:linear-gradient(180deg,#b3121f,#7e0a14)!important;border:2px solid #f2b705!important}
+.pager{background:linear-gradient(180deg,#c8172a,#8e0c18)!important;border:2px solid #f2b705!important}
+.ph{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,216,74,.7)!important;color:#fff4e2!important}
+.ph .mn{color:#ffe3a8!important}
+.clock,.icon-btn,.side-toggle{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,216,74,.8)!important}
+.brand-text b{color:#ffd84a!important}.brand-text small{color:#ffe3c8!important}
+.si{color:#fff4e2!important}.si small{color:#ffd9c0!important}.si.on{background:rgba(255,216,74,.22)!important}
+
+/* оқушы нұсқаулығы жолағы */
+.stu,.stage.active>.stu{background:linear-gradient(180deg,#fffaf0,#fff0d6)!important;border:2px solid #f2b705!important;box-shadow:0 12px 26px -14px rgba(40,0,6,.7)!important}
+.stu .pts{background:#fff!important;border:1px solid #f2b705!important;color:#7e0a14!important}
+.stu .q,.stu .ar{color:var(--tk-red)!important}
+.stu .step{background:#fff!important;color:#3a0a0e!important;border:1px solid rgba(179,18,31,.25)!important}
+
+/* батырмалар */
+.btn.glass{background:linear-gradient(180deg,#139b72,#0a5c43)!important;border:1px solid #ffd84a!important;color:#fff!important;box-shadow:0 5px 0 #063a2a,inset 0 1px 0 rgba(255,255,255,.3)!important}
+.btn.primary,.btn.gold{box-shadow:0 5px 0 #8a5a00,0 0 18px rgba(242,183,5,.4),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.timer{background:radial-gradient(circle,#c8172a,#7e0a14)!important;box-shadow:0 0 0 3px #f2b705,0 0 26px rgba(242,183,5,.5)!important}
+.toast{color:#3a0a0e!important}
+
+/* барқыт панельдің ішкі тақтайшалары: қою қызыл, мәтін ашық */
+.mk-g,.sq-who,.rt-left,.rt-row{background:rgba(60,0,8,.35)!important}
+.glass{box-shadow:inset 0 0 0 2px #f2b705,inset 0 0 0 6px rgba(126,10,20,.9),inset 0 0 0 7px rgba(255,216,74,.55),0 20px 44px -20px rgba(40,0,6,.85)!important}
+/* топ түсімен жазылған мәтін қызыл барқытта анық оқылсын */
+.pv small,.task small,.mk-h b,.ln,.vt b,.pst small{color:color-mix(in srgb,var(--c) 40%,#fff)!important;text-shadow:0 1px 2px rgba(40,0,6,.6)}
+.pick-turn b,#turnInfo b{filter:brightness(1.8)}
+.goals ol{margin:0 0 6px;padding-left:20px;font-size:15px;line-height:1.45}.goals ol li{margin-bottom:4px}.goals ol li::marker{font-weight:800;color:var(--g2)}
