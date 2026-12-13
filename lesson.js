@@ -2,6 +2,11 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = { get(k, d) { try { const v = localStorage.getItem("dq_" + k); const p = v ? JSON.parse(v) : null; return p == null ? d : p; } catch { return d; } }, set(k, v) { try { localStorage.setItem("dq_" + k, JSON.stringify(v)); } catch {} } };
+/* «Тақтаға сілтеме»: #roster=… арқылы келген тізімді сақтап, сілтемені тазалау (сервер оны көрмейді) */
+(() => { const h = location.hash; if (!h.startsWith("#roster=")) return;
+  try { const s = h.slice(8).replace(/-/g, "+").replace(/_/g, "/"), L = JSON.parse(decodeURIComponent(escape(atob(s + "===".slice((s.length + 3) % 4)))));
+    if (Array.isArray(L) && L.length) { store.set("names", L.map(String)); store.set("grp", null); store.set("called", []); store.set("rosterNew", L.length); } } catch {}
+  history.replaceState(null, "", location.pathname + "#home"); })();
 const ST = DATA.stages, PC = DATA.phaseColors, PN = DATA.phases, G = DATA.groups;
 const GC = Object.fromEntries(G.map(g => [g.id, g.color])), GN = Object.fromEntries(G.map(g => [g.id, g.name])), ZN = { uly: "Ұлы жүз", orta: "Орта жүз", kishi: "Кіші жүз" };
 const dur = s => s.t[1] - s.t[0];
@@ -155,11 +160,49 @@ let NAMES = store.get("names", []), GRP = store.get("grp", null), called = store
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
 const roster = () => NAMES.length ? NAMES : Array.from({ length: +(store.get("clsN", 20)) }, (_, i) => `${i + 1}-оқушы`);
 const groupOf = n => GRP ? Object.keys(GRP).find(k => GRP[k].includes(n)) : null;
-function drawGroups() { $("#gcols").innerHTML = G.map(g => `<div class="gcol" style="--c:${g.color}"><b>${g.name}</b>${GRP ? GRP[g.id].map((n, i) => `<span style="animation-delay:${i * 60}ms">${esc(n)}</span>`).join("") : `<em>Бөлінбеген</em>`}</div>`).join(""); }
+function drawGroups() { $("#gcols").innerHTML = G.map(g => `<div class="gcol" style="--c:${g.color}"><b>${g.name} <small>${GRP ? GRP[g.id].length : 0}</small></b>${GRP ? GRP[g.id].map((n, i) => `<span class="gmv" data-n="${esc(n)}" title="Басқа топқа ауыстыру үшін басыңыз" style="animation-delay:${i * 60}ms">${esc(n)}</span>`).join("") : `<em>Бөлінбеген</em>`}</div>`).join("")
+  + (GRP ? `<p class="gcol-tip">💡 Оқушының атын басса, ол келесі топқа ауысады.</p>` : ""); }
+$("#gcols").addEventListener("click", e => { const sp = e.target.closest(".gmv"); if (!sp || !GRP) return; const n = sp.dataset.n, from = groupOf(n), k = G.findIndex(g => g.id === from), to = G[(k + 1) % 3].id;
+  GRP[from] = GRP[from].filter(x => x !== n); GRP[to].push(n); store.set("grp", GRP); drawGroups(); window.drawMarks && drawMarks(); toast(`${n} → «${GN[to]}»`); });
 $("#grpGo").onclick = () => { const s = shuffle(roster()); GRP = { uly: [], orta: [], kishi: [] }; s.forEach((n, i) => GRP[G[i % 3].id].push(n)); store.set("grp", GRP); called = []; store.set("called", called); turn = 0; store.set("turn", 0); drawGroups(); window.drawMarks && drawMarks(); confetti(80); toast("🎲 Топтар кездейсоқ бөлінді!"); };
-$("#namesBtn").onclick = () => { $("#namesTa").value = NAMES.join("\n"); $("#names").hidden = false; };
+/* сынып тізімі: тазалау, файлдан жүктеу, файлға сақтау, тақтаға сілтеме */
+const cleanNames = txt => { const out = [], seen = new Set();
+  String(txt).split(/\r?\n/).forEach(line => { let cells = line.split(/\t|;/).map(c => c.trim()).filter(Boolean).filter(c => !/^[№#]?\s*\d+[.)]?$/.test(c));
+    let n = cells.join(" ").replace(/^\s*[№#]?\d+\s*[.)\-–]?\s+/, "").replace(/\s+/g, " ").trim();
+    if (!n || /^(аты|аты-жөні|оқушы(ның)? аты|фио|№|тізім|name)/i.test(n)) return;
+    const k = n.toLocaleLowerCase("kk"); if (!seen.has(k)) { seen.add(k); out.push(n); } }); return out; };
+const nmCount = () => { const n = cleanNames($("#namesTa").value).length; $("#namesCnt").textContent = n; };
+$("#namesBtn").onclick = () => { $("#namesTa").value = NAMES.join("\n"); nmCount(); $("#namesInfo").textContent = NAMES.length ? `Сақталған: ${NAMES.length} оқушы` : ""; $("#names").hidden = false; };
+$("#namesTa").addEventListener("input", nmCount);
+$("#namesTa").addEventListener("paste", () => setTimeout(() => { $("#namesTa").value = cleanNames($("#namesTa").value).join("\n"); nmCount(); }, 0));
+function setNames(list, split) {
+  const old = new Set(NAMES); NAMES = list; store.set("names", NAMES);
+  if (GRP) { const keep = new Set(NAMES); G.forEach(g => GRP[g.id] = GRP[g.id].filter(n => keep.has(n)));
+    NAMES.filter(n => !old.has(n) && !groupOf(n)).forEach(n => { const g = [...G].sort((a, b) => GRP[a.id].length - GRP[b.id].length)[0]; GRP[g.id].push(n); }); store.set("grp", GRP); }
+  called = called.filter(n => NAMES.includes(n)); store.set("called", called);
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+  if (split) $("#grpGo").click(); else { drawGroups(); window.drawMarks && drawMarks(); }
+}
+const saveNames = split => { const L = cleanNames($("#namesTa").value); setNames(L, split); $("#names").hidden = true; toast(`📝 ${L.length} оқушы сақталды${split ? " және топқа бөлінді" : ""}`); };
+$("#namesSave").onclick = () => saveNames(false);
+$("#namesSaveSplit").onclick = () => saveNames(true);
+$("#namesFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; e.target.value = ""; let txt = "";
+  try { if (/\.(xlsx|xls)$/i.test(f.name)) { if (!window.XLSX) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "vendor/xlsx.mini.min.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+      const wb = XLSX.read(await f.arrayBuffer(), { type: "array" }), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false });
+      txt = rows.map(r => r.filter(c => c != null && String(c).trim()).join("\t")).join("\n"); }
+    else txt = await f.text();
+    const L = cleanNames(txt); $("#namesTa").value = L.join("\n"); nmCount(); $("#namesInfo").textContent = `«${f.name}» файлынан ${L.length} оқушы алынды. Тексеріп, «Сақтау» батырмасын басыңыз.`; }
+  catch { $("#namesInfo").textContent = "Файлды оқу мүмкін болмады. Тізімді көшіріп қойып көріңіз."; } };
+$("#namesExport").onclick = () => { const L = cleanNames($("#namesTa").value); if (!L.length) return toast("Тізім бос");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + L.join("\r\n")], { type: "text/plain;charset=utf-8" })); a.download = "Synyp tizimi 10-synyp.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+$("#namesLink").onclick = async () => { const L = cleanNames($("#namesTa").value); if (!L.length) return toast("Тізім бос");
+  const url = location.origin + location.pathname + "#roster=" + b64u(JSON.stringify(L));
+  let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch {}
+  $("#namesInfo").innerHTML = `${ok ? "✅ Сілтеме көшірілді." : "Сілтемені көшіріп алыңыз:"} Оны тақтадағы компьютерде бір рет ашыңыз — тізім өзі сақталады. Сілтемені тек өзіңіз пайдаланыңыз.<input class="nm-url" readonly value="${esc(url)}" onclick="this.select()">`; };
+
 $("#namesClose").onclick = () => $("#names").hidden = true;
-$("#namesSave").onclick = () => { NAMES = $("#namesTa").value.split("\n").map(s => s.trim()).filter(Boolean); store.set("names", NAMES); $("#names").hidden = true; toast(`📝 ${NAMES.length} оқушы сақталды`); };
+
 drawGroups();
 /* шаңырақ дөңгелегі */
 let lastPick = null, wRot = 0;
@@ -532,4 +575,7 @@ const LITE = store.get("lite", false); document.body.classList.toggle("lite", LI
 if ($("#liteBtn")) { $("#liteBtn").classList.toggle("on", LITE); $("#liteBtn").onclick = () => { store.set("lite", !LITE); location.reload(); }; }
 try { if (!window.makeYurtHero || LITE) throw 0; makeYurtHero($("#heroArt"), { isActive: () => $("#st-home").classList.contains("active") }); $("#heroArt").classList.add("is3d"); } catch (e) { $("#heroArt").innerHTML = yurtArt({ id: "yh", slice: true }); }
 go(location.hash.slice(1) || "home", false);
+/* сілтемеден тізім түскенін хабарлау; сайт ашық тұрғанда сілтеме қойылса — қайта жүктеу */
+(() => { const n = store.get("rosterNew", 0); if (n) { store.set("rosterNew", 0); setTimeout(() => toast(`📝 Сілтемеден ${n} оқушы сақталды. Енді топқа бөліңіз.`), 800); } })();
+addEventListener("hashchange", () => { if (location.hash.startsWith("#roster=")) location.reload(); });
 })();

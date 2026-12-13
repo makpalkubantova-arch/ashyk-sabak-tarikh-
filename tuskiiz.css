@@ -89,3 +89,21 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(255,250,240,.82) 0
 .mega .l2,.mega .l2s{-webkit-text-stroke:1.5px #8a5a00;filter:drop-shadow(0 3px 0 rgba(138,90,0,.35))}
 .hero-sub{color:var(--ink)!important}
 .yb-bar span{color:var(--tk-red2)!important;text-shadow:none!important}.yb-bar{background:#f3e6cc!important}
+/* сынып тізімі терезесі */
+.names-in{max-width:720px;width:min(720px,94vw)}
+.nm-wrap{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:start}
+.nm-wrap textarea{width:100%;min-height:300px;font:600 17px/1.5 var(--display);padding:12px 14px;border-radius:14px;border:1.5px solid #f2b705;background:#fff;color:var(--ink);resize:vertical}
+.nm-side{display:flex;flex-direction:column;align-items:center;justify-content:center;height:96px;border-radius:14px;background:#fff3c4;border:1.5px solid #f2b705}
+.nm-side b{font:900 34px var(--display);color:var(--tk-red)}.nm-side small{font:700 13px var(--display);color:var(--muted)}
+.nm-tools{margin:12px 0 10px}.nm-tools label{cursor:pointer}
+.nm-info{margin:10px 0 0;font-size:14px;color:var(--ink2);text-align:center;min-height:1em}
+.nm-url{display:block;width:100%;margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid #f2b705;font:12px monospace;color:var(--ink2);background:#fffaf0}
+.gcol b small{font:800 12px var(--display);opacity:.7;margin-left:4px}
+.gmv{cursor:pointer}.gmv:hover{outline:2px solid #f2b705;outline-offset:1px}
+.gcol-tip{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted);text-align:center}
+/* көп оқушыда топ бағандары ықшам */
+#gcols .gcol span{padding:3px 8px!important;margin:3px 0!important;font-size:13px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gcols .gcol{padding:8px!important;min-width:0}
+#gcols{max-height:calc(100vh - 470px);overflow:auto}
+#st-card .grid.two{grid-template-columns:1.55fr 1fr!important}
+#gcols .gcol span{white-space:normal!important;text-overflow:clip}
