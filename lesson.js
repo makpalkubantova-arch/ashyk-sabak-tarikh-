@@ -5,7 +5,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem("dq_" + k); con
 /* «Тақтаға сілтеме»: #roster=… арқылы келген тізімді сақтап, сілтемені тазалау (сервер оны көрмейді) */
 (() => { const h = location.hash; if (!h.startsWith("#roster=")) return;
   try { const s = h.slice(8).replace(/-/g, "+").replace(/_/g, "/"), L = JSON.parse(decodeURIComponent(escape(atob(s + "===".slice((s.length + 3) % 4)))));
-    const D = Array.isArray(L) ? { n: L, l: [] } : L; if (D && Array.isArray(D.n) && D.n.length) { D.n = D.n.flatMap(x => String(x).split(/\r?\n/)).map(x => x.trim()).filter(Boolean); store.set("names", D.n); store.set("leaders", (D.l || []).map(String)); store.set("grp", null); store.set("called", []); store.set("rosterNew", D.n.length); } } catch {}
+    const D = Array.isArray(L) ? { n: L, l: [] } : L; if (D && Array.isArray(D.n) && D.n.length) { D.n = D.n.flatMap(x => String(x).split(/\r?\n/)).map(x => x.trim()).filter(Boolean); const same = JSON.stringify(store.get("names", [])) === JSON.stringify(D.n); store.set("names", D.n); store.set("leaders", (D.l || []).map(String)); if (!same) { store.set("grp", null); store.set("called", []); } store.set("rosterNew", D.n.length); } } catch {}
   history.replaceState(null, "", location.pathname + "#home"); })();
 const ST = DATA.stages, PC = DATA.phaseColors, PN = DATA.phases, G = DATA.groups;
 const GC = Object.fromEntries(G.map(g => [g.id, g.color])), GN = Object.fromEntries(G.map(g => [g.id, g.name])), ZN = { uly: "Ұлы жүз", orta: "Орта жүз", kishi: "Кіші жүз" };
