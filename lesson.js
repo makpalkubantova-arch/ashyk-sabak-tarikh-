@@ -569,8 +569,8 @@ drawMarks();
 })();
 
 /* барлығын тазалау */
-$("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "grp", "called", "marks", "turn"].forEach(k => store.set(k, null)); location.reload(); return; }
-  $("#resetBtn").dataset.arm = 1; toast("🧹 Тағы бір рет бассаңыз, барлық нәтиже тазаланады"); setTimeout(() => delete $("#resetBtn").dataset.arm, 3000); };
+$("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "called", "marks", "turn"].forEach(k => store.set(k, null)); store.set("resetDone", 1); location.reload(); return; }
+  $("#resetBtn").dataset.arm = 1; toast("🧹 Тағы бір рет басыңыз: балдар мен жұлдыздар тазаланады, сынып тізімі мен топтар сақталады"); setTimeout(() => delete $("#resetBtn").dataset.arm, 3000); };
 
 const LITE = store.get("lite", false); document.body.classList.toggle("lite", LITE);
 if ($("#liteBtn")) { $("#liteBtn").classList.toggle("on", LITE); $("#liteBtn").onclick = () => { store.set("lite", !LITE); location.reload(); }; }
@@ -579,4 +579,5 @@ go(location.hash.slice(1) || "home", false);
 /* сілтемеден тізім түскенін хабарлау; сайт ашық тұрғанда сілтеме қойылса — қайта жүктеу */
 (() => { const n = store.get("rosterNew", 0); if (n) { store.set("rosterNew", 0); setTimeout(() => toast(`📝 Сілтемеден ${n} оқушы сақталды. Енді топқа бөліңіз.`), 800); } })();
 addEventListener("hashchange", () => { if (location.hash.startsWith("#roster=")) location.reload(); });
+if (store.get("resetDone", 0)) { store.set("resetDone", 0); setTimeout(() => toast(`🧹 Балдар тазаланды. Тізімде ${roster().length} оқушы сақталды.`), 700); }
 })();
