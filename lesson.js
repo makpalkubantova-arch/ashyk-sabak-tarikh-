@@ -500,7 +500,7 @@ $$("#ctabs button").forEach(b => b.onclick = () => { $$("#ctabs button").forEach
 
 
 /* 7. Рефлексия: «Киіз үй тігеміз» */
-let rc = store.get("ref", { shan: 0, uyq: 0, kere: 0 }), notes = store.get("notes", []), clsN = store.get("clsN", 20), yb = null;
+let rc = store.get("ref", { shan: 0, uyq: 0, kere: 0 }), notes = store.get("notes", []), clsN = NAMES.length || store.get("clsN", 20), yb = null;
 const RL = [["kere", "Кереге", "Ұғымдарды ажырата аламын (К1)", "#1f9aa8"], ["uyq", "Уық", "Институттардың рөлін түсіндіре аламын (К2)", "#1d4fa3"], ["shan", "Шаңырақ", "Шешімді мысалмен дәлелдей аламын (К3)", "#d4a017"]];
 $("#clsN").value = clsN;
 function stepTxt(p) { return p >= 1 ? "🎉 Киіз үй тігілді! Шаңырағымыз биік болсын!" : p >= .8 ? "Киіз жабылып жатыр…" : p >= .65 ? "Шаңырақ көтерілуде…" : p >= .3 ? "Уықтар шаншылуда…" : p > 0 ? "Кереге жайылуда…" : "Бірінші болып басыңыз!"; }
