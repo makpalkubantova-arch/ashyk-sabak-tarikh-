@@ -102,8 +102,8 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(255,250,240,.82) 0
 .gmv{cursor:pointer}.gmv:hover{outline:2px solid #f2b705;outline-offset:1px}
 .gcol-tip{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted);text-align:center}
 /* көп оқушыда топ бағандары ықшам */
-#gcols .gcol span{padding:3px 8px!important;margin:3px 0!important;font-size:13px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gcols .gcol span{padding:2px 8px!important;margin:2px 0!important;font-size:13px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gcols .gcol{padding:8px!important;min-width:0}
-#gcols{max-height:calc(100vh - 470px);overflow:auto}
+#gcols{max-height:calc(100vh - 440px);overflow:auto}
 #st-card .grid.two{grid-template-columns:1.55fr 1fr!important}
 #gcols .gcol span{white-space:normal!important;text-overflow:clip}
