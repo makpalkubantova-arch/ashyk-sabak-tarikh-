@@ -107,3 +107,5 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(255,250,240,.82) 0
 #gcols{max-height:calc(100vh - 440px);overflow:auto}
 #st-card .grid.two{grid-template-columns:1.55fr 1fr!important}
 #gcols .gcol span{white-space:normal!important;text-overflow:clip}
+
+.nm-lead{display:flex;flex-direction:column;gap:4px;margin:10px 0 0;font:800 15px var(--display);color:var(--tk-red)}.nm-lead small{font-weight:600;color:var(--muted)}.nm-lead input{padding:10px 12px;border-radius:12px;border:1.5px solid #f2b705;font:600 16px var(--display);color:var(--ink);background:#fff}
